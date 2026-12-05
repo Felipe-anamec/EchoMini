@@ -11,6 +11,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@colanode/ui/components/ui/dialog';
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { useWorkspace } from '@colanode/ui/contexts/workspace';
 
 interface ChannelUpdateDialogProps {
@@ -26,6 +27,7 @@ export const ChannelUpdateDialog = ({
   open,
   onOpenChange,
 }: ChannelUpdateDialogProps) => {
+  const t = useTranslate();
   const workspace = useWorkspace();
   const canEdit = hasNodeRole(role, 'editor');
 
@@ -51,9 +53,9 @@ export const ChannelUpdateDialog = ({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Update channel</DialogTitle>
+          <DialogTitle>{t('Update channel')}</DialogTitle>
           <DialogDescription>
-            Update the channel name and icon
+            {t('Update the channel name and icon')}
           </DialogDescription>
         </DialogHeader>
         <ChannelForm
@@ -62,7 +64,7 @@ export const ChannelUpdateDialog = ({
             name: channel.name,
             avatar: channel.avatar,
           }}
-          submitText="Update"
+          submitText={t('Update')}
           readOnly={!canEdit}
           onCancel={() => {
             onOpenChange(false);

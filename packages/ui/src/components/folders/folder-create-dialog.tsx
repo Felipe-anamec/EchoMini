@@ -15,6 +15,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@colanode/ui/components/ui/dialog';
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { useWorkspace } from '@colanode/ui/contexts/workspace';
 
 interface FolderCreateDialogProps {
@@ -28,6 +29,7 @@ export const FolderCreateDialog = ({
   open,
   onOpenChange,
 }: FolderCreateDialogProps) => {
+  const t = useTranslate();
   const workspace = useWorkspace();
   const navigate = useNavigate({ from: '/workspace/$userId' });
   const { mutate } = useMutation({
@@ -71,9 +73,9 @@ export const FolderCreateDialog = ({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Create folder</DialogTitle>
+          <DialogTitle>{t('Create folder')}</DialogTitle>
           <DialogDescription>
-            Create a new folder to organize your pages
+            {t('Create a new folder to organize your pages')}
           </DialogDescription>
         </DialogHeader>
         <FolderForm
@@ -81,7 +83,7 @@ export const FolderCreateDialog = ({
           values={{
             name: '',
           }}
-          submitText="Create"
+          submitText={t('Create')}
           onCancel={() => {
             onOpenChange(false);
           }}

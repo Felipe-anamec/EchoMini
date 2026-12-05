@@ -6,6 +6,7 @@ import { NodeRole, hasNodeRole } from '@colanode/core';
 import { NodeCollaboratorAudit } from '@colanode/ui/components/collaborators/node-collaborator-audit';
 import { FolderUpdateDialog } from '@colanode/ui/components/folders/folder-update-dialog';
 import { NodeDeleteDialog } from '@colanode/ui/components/nodes/node-delete-dialog';
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -21,6 +22,7 @@ interface FolderSettingsProps {
 }
 
 export const FolderSettings = ({ folder, role }: FolderSettingsProps) => {
+  const t = useTranslate();
   const [showUpdateDialog, setShowUpdateDialog] = useState(false);
   const [showDeleteDialog, setShowDeleteModal] = useState(false);
 
@@ -48,7 +50,7 @@ export const FolderSettings = ({ folder, role }: FolderSettingsProps) => {
             disabled={!canEdit}
           >
             <LetterText className="size-4" />
-            Rename
+            {t('Rename')}
           </DropdownMenuItem>
           <DropdownMenuItem
             className="flex items-center gap-2 cursor-pointer"
@@ -62,11 +64,11 @@ export const FolderSettings = ({ folder, role }: FolderSettingsProps) => {
             }}
           >
             <Image className="size-4" />
-            Update icon
+            {t('Update icon')}
           </DropdownMenuItem>
           <DropdownMenuItem className="flex items-center gap-2" disabled>
             <Copy className="size-4" />
-            Duplicate
+            {t('Duplicate')}
           </DropdownMenuItem>
           <DropdownMenuItem
             className="flex items-center gap-2 cursor-pointer"
@@ -80,10 +82,10 @@ export const FolderSettings = ({ folder, role }: FolderSettingsProps) => {
             disabled={!canDelete}
           >
             <Trash2 className="size-4" />
-            Delete
+            {t('Delete')}
           </DropdownMenuItem>
           <DropdownMenuSeparator />
-          <DropdownMenuLabel>Created by</DropdownMenuLabel>
+          <DropdownMenuLabel>{t('Created by')}</DropdownMenuLabel>
           <DropdownMenuItem>
             <NodeCollaboratorAudit
               collaboratorId={folder.createdBy}
@@ -93,7 +95,7 @@ export const FolderSettings = ({ folder, role }: FolderSettingsProps) => {
           {folder.updatedBy && folder.updatedAt && (
             <Fragment>
               <DropdownMenuSeparator />
-              <DropdownMenuLabel>Last updated by</DropdownMenuLabel>
+              <DropdownMenuLabel>{t('Last updated by')}</DropdownMenuLabel>
               <DropdownMenuItem>
                 <NodeCollaboratorAudit
                   collaboratorId={folder.updatedBy}
@@ -106,8 +108,8 @@ export const FolderSettings = ({ folder, role }: FolderSettingsProps) => {
       </DropdownMenu>
       <NodeDeleteDialog
         id={folder.id}
-        title="Are you sure you want delete this folder?"
-        description="This action cannot be undone. This folder will no longer be accessible by you or others you've shared it with."
+        title={t('Are you sure you want delete this folder?')}
+        description={t('This action cannot be undone. This folder will no longer be accessible by you or others you\'ve shared it with.')}
         open={showDeleteDialog}
         onOpenChange={setShowDeleteModal}
       />

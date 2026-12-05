@@ -15,6 +15,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@colanode/ui/components/ui/dialog';
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { useWorkspace } from '@colanode/ui/contexts/workspace';
 
 interface ChannelCreateDialogProps {
@@ -28,6 +29,7 @@ export const ChannelCreateDialog = ({
   open,
   onOpenChange,
 }: ChannelCreateDialogProps) => {
+  const t = useTranslate();
   const workspace = useWorkspace();
   const navigate = useNavigate({ from: '/workspace/$userId' });
 
@@ -71,9 +73,9 @@ export const ChannelCreateDialog = ({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Create channel</DialogTitle>
+          <DialogTitle>{t('Create channel')}</DialogTitle>
           <DialogDescription>
-            Create a new channel to collaborate with your peers
+            {t('Create a new channel to collaborate with your peers')}
           </DialogDescription>
         </DialogHeader>
         <ChannelForm
@@ -81,7 +83,7 @@ export const ChannelCreateDialog = ({
           values={{
             name: '',
           }}
-          submitText="Create"
+          submitText={t('Create')}
           onCancel={() => {
             onOpenChange(false);
           }}

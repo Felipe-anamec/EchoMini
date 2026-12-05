@@ -6,6 +6,7 @@ import { NodeRole, hasNodeRole } from '@colanode/core';
 import { ChannelUpdateDialog } from '@colanode/ui/components/channels/channel-update-dialog';
 import { NodeCollaboratorAudit } from '@colanode/ui/components/collaborators/node-collaborator-audit';
 import { NodeDeleteDialog } from '@colanode/ui/components/nodes/node-delete-dialog';
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -21,6 +22,7 @@ interface ChannelSettingsProps {
 }
 
 export const ChannelSettings = ({ channel, role }: ChannelSettingsProps) => {
+  const t = useTranslate();
   const [showUpdateDialog, setShowUpdateDialog] = useState(false);
   const [showDeleteDialog, setShowDeleteModal] = useState(false);
 
@@ -48,7 +50,7 @@ export const ChannelSettings = ({ channel, role }: ChannelSettingsProps) => {
             disabled={!canEdit}
           >
             <LetterText className="size-4" />
-            Rename
+            {t('Rename')}
           </DropdownMenuItem>
           <DropdownMenuItem
             className="flex items-center gap-2 cursor-pointer"
@@ -62,14 +64,14 @@ export const ChannelSettings = ({ channel, role }: ChannelSettingsProps) => {
             }}
           >
             <Image className="size-4" />
-            Update icon
+            {t('Update icon')}
           </DropdownMenuItem>
           <DropdownMenuItem
             className="flex items-center gap-2 cursor-pointer"
             disabled
           >
             <Copy className="size-4" />
-            Duplicate
+            {t('Duplicate')}
           </DropdownMenuItem>
           <DropdownMenuItem
             className="flex items-center gap-2"
@@ -83,10 +85,10 @@ export const ChannelSettings = ({ channel, role }: ChannelSettingsProps) => {
             disabled={!canDelete}
           >
             <Trash2 className="size-4" />
-            Delete
+            {t('Delete')}
           </DropdownMenuItem>
           <DropdownMenuSeparator />
-          <DropdownMenuLabel>Created by</DropdownMenuLabel>
+          <DropdownMenuLabel>{t('Created by')}</DropdownMenuLabel>
           <DropdownMenuItem>
             <NodeCollaboratorAudit
               collaboratorId={channel.createdBy}
@@ -96,7 +98,7 @@ export const ChannelSettings = ({ channel, role }: ChannelSettingsProps) => {
           {channel.updatedBy && channel.updatedAt && (
             <Fragment>
               <DropdownMenuSeparator />
-              <DropdownMenuLabel>Last updated by</DropdownMenuLabel>
+              <DropdownMenuLabel>{t('Last updated by')}</DropdownMenuLabel>
               <DropdownMenuItem>
                 <NodeCollaboratorAudit
                   collaboratorId={channel.updatedBy}
@@ -109,8 +111,8 @@ export const ChannelSettings = ({ channel, role }: ChannelSettingsProps) => {
       </DropdownMenu>
       <NodeDeleteDialog
         id={channel.id}
-        title="Are you sure you want delete this channel?"
-        description="This action cannot be undone. This channel will no longer be accessible by you or others you've shared it with."
+        title={t('Are you sure you want delete this channel?')}
+        description={t('This action cannot be undone. This channel will no longer be accessible by you or others you\'ve shared it with.')}
         open={showDeleteDialog}
         onOpenChange={setShowDeleteModal}
       />

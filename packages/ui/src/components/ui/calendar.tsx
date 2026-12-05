@@ -1,3 +1,4 @@
+import { es } from 'date-fns/locale';
 import {
   ChevronDownIcon,
   ChevronLeftIcon,
@@ -7,6 +8,7 @@ import * as React from 'react';
 import { DayButton, DayPicker, getDefaultClassNames } from 'react-day-picker';
 
 import { Button, buttonVariants } from '@colanode/ui/components/ui/button';
+import { useTranslationLanguage } from '@colanode/ui/contexts/translate';
 import { cn } from '@colanode/ui/lib/utils';
 
 function Calendar({
@@ -21,10 +23,12 @@ function Calendar({
 }: React.ComponentProps<typeof DayPicker> & {
   buttonVariant?: React.ComponentProps<typeof Button>['variant'];
 }) {
+  const language = useTranslationLanguage();
   const defaultClassNames = getDefaultClassNames();
 
   return (
     <DayPicker
+      locale={language === 'es-419' ? es : undefined}
       showOutsideDays={showOutsideDays}
       className={cn(
         'bg-background group/calendar p-3 [--cell-size:--spacing(8)] [[data-slot=card-content]_&]:bg-transparent [[data-slot=popover-content]_&]:bg-transparent',
@@ -35,7 +39,7 @@ function Calendar({
       captionLayout={captionLayout}
       formatters={{
         formatMonthDropdown: (date) =>
-          date.toLocaleString('default', { month: 'short' }),
+          date.toLocaleString(language === 'es-419' ? 'es-419' : 'default', { month: 'short' }),
         ...formatters,
       }}
       classNames={{

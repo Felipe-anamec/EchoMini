@@ -140,7 +140,8 @@ export const FieldTypeSelect = ({
                   {filteredFieldTypes.map((fieldType) => (
                     <CommandItem
                       key={fieldType.type}
-                      value={`${fieldType.type} - ${t(fieldType.name)}`}
+                      value={fieldType.type}
+                      keywords={[fieldType.name, t(fieldType.name)]}
                       onSelect={() => {
                         onChange(fieldType.type);
                         setOpen(false);
@@ -151,7 +152,7 @@ export const FieldTypeSelect = ({
                           type={fieldType.type}
                           className="size-4 text-foreground"
                         />
-                        <p>{fieldType.name}</p>
+                        <p>{t(fieldType.name)}</p>
                         <Check
                           className={cn(
                             'ml-auto size-4',

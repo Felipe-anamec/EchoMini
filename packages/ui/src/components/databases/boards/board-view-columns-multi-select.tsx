@@ -13,6 +13,7 @@ import { useDatabase } from '@colanode/ui/contexts/database';
 import { useDatabaseView } from '@colanode/ui/contexts/database-view';
 import { useWorkspace } from '@colanode/ui/contexts/workspace';
 import { useLiveQuery } from '@colanode/ui/hooks/use-live-query';
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { getSelectOptionLightColorClass } from '@colanode/ui/lib/databases';
 
 interface BoardViewColumnsMultiSelectProps {
@@ -192,11 +193,12 @@ const BoardViewColumnMultiSelectHeader = ({
   option,
   count,
 }: BoardViewColumnMultiSelectHeaderProps) => {
+  const t = useTranslate();
   if (!option) {
     return (
       <div className="flex flex-row gap-2 items-center">
         <CircleDashed className="size-5" />
-        <p className="text-muted-foreground">No {field.name}</p>
+        <p className="text-muted-foreground">{t('No')} {field.name}</p>
         <p className="text-muted-foreground text-sm ml-1">
           {count.toLocaleString()}
         </p>

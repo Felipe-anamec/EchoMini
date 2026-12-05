@@ -6,6 +6,7 @@ import { FieldSelect } from '@colanode/ui/components/databases/fields/field-sele
 import { Button } from '@colanode/ui/components/ui/button';
 import { useDatabase } from '@colanode/ui/contexts/database';
 import { useDatabaseView } from '@colanode/ui/contexts/database-view';
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { useWorkspace } from '@colanode/ui/contexts/workspace';
 
 const boardGroupFields: FieldType[] = [
@@ -16,6 +17,7 @@ const boardGroupFields: FieldType[] = [
 ];
 
 export const BoardViewNoGroup = () => {
+  const t = useTranslate();
   const workspace = useWorkspace();
   const database = useDatabase();
   const view = useDatabaseView();
@@ -42,7 +44,7 @@ export const BoardViewNoGroup = () => {
       {possibleGroupByFields.length > 0 ? (
         <div className="flex flex-col items-center gap-4">
           <p className="text-sm">
-            Please select a group you want to group the board by.
+            {t('Please select a group you want to group the board by.')}
           </p>
           <div className="w-90">
             <FieldSelect
@@ -55,13 +57,12 @@ export const BoardViewNoGroup = () => {
       ) : (
         <div className="flex flex-col items-center gap-4">
           <p className="text-sm">
-            There is no field that can be used to group the board by. Please
-            create a new field that can be used to group the board by.
+            {t('There is no field that can be used to group the board by. Please create a new field that can be used to group the board by.')}
           </p>
           <FieldCreatePopover
             button={
               <Button variant="outline" size="sm">
-                Add field
+                {t('Add field')}
               </Button>
             }
             types={boardGroupFields}

@@ -23,6 +23,7 @@ import {
   isSortableField,
 } from '@colanode/ui/lib/databases';
 import { applyNodeTransaction } from '@colanode/ui/lib/nodes';
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { cn } from '@colanode/ui/lib/utils';
 
 interface TableViewFieldHeaderProps {
@@ -32,6 +33,7 @@ interface TableViewFieldHeaderProps {
 export const TableViewFieldHeader = ({
   viewField,
 }: TableViewFieldHeaderProps) => {
+  const t = useTranslate();
   const workspace = useWorkspace();
   const database = useDatabase();
   const view = useDatabaseView();
@@ -237,7 +239,7 @@ export const TableViewFieldHeader = ({
                   }}
                 >
                   <ArrowDownAz className="size-4" />
-                  <span>Sort ascending</span>
+                  <span>{t('Sort ascending')}</span>
                 </div>
 
                 <div
@@ -248,7 +250,7 @@ export const TableViewFieldHeader = ({
                   }}
                 >
                   <ArrowDownZa className="size-4" />
-                  <span>Sort descending</span>
+                  <span>{t('Sort descending')}</span>
                 </div>
               </Fragment>
             )}
@@ -261,7 +263,7 @@ export const TableViewFieldHeader = ({
                 }}
               >
                 <Filter className="size-4" />
-                <span>Filter</span>
+                <span>{t('Filter')}</span>
               </div>
             )}
             <Separator />
@@ -271,7 +273,7 @@ export const TableViewFieldHeader = ({
                 onClick={hide}
               >
                 <EyeOff className="size-4" />
-                <span>Hide in view</span>
+                <span>{t('Hide in view')}</span>
               </div>
             )}
             {database.canEdit && (
@@ -282,7 +284,7 @@ export const TableViewFieldHeader = ({
                 }}
               >
                 <Trash2 className="size-4" />
-                <span>Delete field</span>
+                <span>{t('Delete field')}</span>
               </div>
             )}
           </PopoverContent>

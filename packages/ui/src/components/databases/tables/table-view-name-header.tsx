@@ -17,9 +17,11 @@ import { useDatabase } from '@colanode/ui/contexts/database';
 import { useDatabaseView } from '@colanode/ui/contexts/database-view';
 import { useWorkspace } from '@colanode/ui/contexts/workspace';
 import { applyNodeTransaction } from '@colanode/ui/lib/nodes';
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { cn } from '@colanode/ui/lib/utils';
 
 export const TableViewNameHeader = () => {
+  const t = useTranslate();
   const workspace = useWorkspace();
   const database = useDatabase();
   const view = useDatabaseView();
@@ -105,13 +107,13 @@ export const TableViewNameHeader = () => {
             ref={dropDivRef as React.Ref<HTMLDivElement>}
           >
             <Type className="size-4" />
-            <p>{database.nameField?.name ?? 'Name'}</p>
+            <p>{database.nameField?.name ?? t('Name')}</p>
           </div>
         </PopoverTrigger>
         <PopoverContent className="ml-1 flex w-72 flex-col gap-1 p-2 text-sm">
           <div className="p-1">
             <Input
-              value={database.nameField?.name ?? 'Name'}
+              value={database.nameField?.name ?? t('Name')}
               readOnly={!database.canEdit || database.isLocked}
               onChange={(e) => {
                 const newName = e.target.value;
@@ -138,7 +140,7 @@ export const TableViewNameHeader = () => {
                 }}
               >
                 <ArrowDownAz className="size-4" />
-                <span>Sort ascending</span>
+                <span>{t('Sort ascending')}</span>
               </div>
 
               <div
@@ -149,7 +151,7 @@ export const TableViewNameHeader = () => {
                 }}
               >
                 <ArrowDownZa className="size-4" />
-                <span>Sort descending</span>
+                <span>{t('Sort descending')}</span>
               </div>
             </Fragment>
           )}
@@ -161,7 +163,7 @@ export const TableViewNameHeader = () => {
             }}
           >
             <Filter className="size-4" />
-            <span>Filter</span>
+            <span>{t('Filter')}</span>
           </div>
         </PopoverContent>
       </Popover>

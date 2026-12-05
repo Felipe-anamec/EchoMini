@@ -12,6 +12,7 @@ import { BoardViewContext } from '@colanode/ui/contexts/board-view';
 import { useDatabase } from '@colanode/ui/contexts/database';
 import { useDatabaseView } from '@colanode/ui/contexts/database-view';
 import { useWorkspace } from '@colanode/ui/contexts/workspace';
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { useLiveQuery } from '@colanode/ui/hooks/use-live-query';
 
 interface BoardViewColumnsCollaboratorProps {
@@ -182,6 +183,7 @@ const BoardViewColumnCollaboratorHeader = ({
   collaborator,
   count,
 }: BoardViewColumnCollaboratorHeaderProps) => {
+  const t = useTranslate();
   const workspace = useWorkspace();
 
   const userQuery = useLiveQueryTanstack((q) =>
@@ -200,7 +202,7 @@ const BoardViewColumnCollaboratorHeader = ({
     return (
       <div className="flex flex-row gap-2 items-center">
         <CircleDashed className="size-5" />
-        <p className="text-muted-foreground">No {field.name}</p>
+        <p className="text-muted-foreground">{t('No')} {field.name}</p>
         <p className="text-muted-foreground text-sm ml-1">
           {count.toLocaleString()}
         </p>
@@ -213,7 +215,7 @@ const BoardViewColumnCollaboratorHeader = ({
     return (
       <div className="flex flex-row gap-2 items-center">
         <CircleAlert className="size-5" />
-        <p className="text-muted-foreground">Unknown</p>
+        <p className="text-muted-foreground">{t('Unknown')}</p>
         <p className="text-muted-foreground text-sm ml-1">
           {count.toLocaleString()}
         </p>

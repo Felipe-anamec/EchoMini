@@ -4,6 +4,7 @@ import { DatabaseViewFilterAttributes, FieldAttributes } from '@colanode/core';
 import { Avatar } from '@colanode/ui/components/avatars/avatar';
 import { Link } from '@colanode/ui/components/ui/link';
 import { useDatabaseView } from '@colanode/ui/contexts/database-view';
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { useRecordsQuery } from '@colanode/ui/hooks/use-records-query';
 
 interface CalendarViewNoValueListProps {
@@ -15,6 +16,7 @@ export const CalendarViewNoValueList = ({
   filters,
   field,
 }: CalendarViewNoValueListProps) => {
+  const t = useTranslate();
   const view = useDatabaseView();
 
   const { data, fetchNextPage, hasNextPage, isFetchingNextPage } =
@@ -26,11 +28,11 @@ export const CalendarViewNoValueList = ({
     <div className="flex flex-col gap-2 overflow-y-auto">
       {records.length === 0 && (
         <div className="text-center text-sm text-muted-foreground">
-          No records with no {field.name} value
+          {t('No records with no {field} value').replace('{field}', field.name)}
         </div>
       )}
       {records.map((record) => {
-        const name = record.name ?? 'Unnamed';
+        const name = record.name ?? t('Unnamed');
         return (
           <Link
             from="/workspace/$userId"

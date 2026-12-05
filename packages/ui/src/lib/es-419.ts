@@ -362,7 +362,23 @@ export const es419: Readonly<Record<string, string>> = {
   "No options found.": "No se encontraron opciones.",
   "Sorts": "Ordenamientos",
   "Filter": "Filtrar",
-  "Sort": "Ordenar"
+  "Sort": "Ordenar",
+  "Add field": "Agregar campo",
+  "Please select a group you want to group the board by.": "Selecciona un campo por el que quieras agrupar el tablero.",
+  "There is no field that can be used to group the board by. Please create a new field that can be used to group the board by.": "No hay campos que permitan agrupar el tablero. Crea un campo compatible para agruparlo.",
+  "Please select a group you want to group the calendar by.": "Selecciona un campo por el que quieras agrupar el calendario.",
+  "There is no field that can be used to group the calendar by. Please create a new field that can be used to group the calendar by.": "No hay campos que permitan agrupar el calendario. Crea un campo compatible para agruparlo.",
+  "No": "Sin",
+  "Record with no {field} value": "Registros sin valor en {field}",
+  "No records with no {field} value": "No hay registros sin valor en {field}",
+  "Delete view": "Eliminar vista",
+  "Are you sure you want delete this view?": "¿Seguro que quieres eliminar esta vista?",
+  "This action cannot be undone. This view will no longer be accessible and all data in the view will be lost.": "Esta acción no se puede deshacer. La vista dejará de estar disponible y se perderán todos sus datos.",
+  "Sort ascending": "Ordenar de forma ascendente",
+  "Sort descending": "Ordenar de forma descendente",
+  "Hide in view": "Ocultar en la vista",
+  "Delete field": "Eliminar campo",
+  "Loading...": "Cargando..."
 };
 
 export const es419MutationErrors: Readonly<Record<string, string>> = {

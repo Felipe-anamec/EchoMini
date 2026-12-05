@@ -1,3 +1,4 @@
+import { es } from 'date-fns/locale';
 import { ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { DayPicker, DayProps, getDefaultClassNames } from 'react-day-picker';
@@ -14,6 +15,7 @@ import { useDatabaseView } from '@colanode/ui/contexts/database-view';
 import { useWorkspace } from '@colanode/ui/contexts/workspace';
 import { useRecordsQuery } from '@colanode/ui/hooks/use-records-query';
 import { filterRecords } from '@colanode/ui/lib/databases';
+import { useTranslationLanguage } from '@colanode/ui/contexts/translate';
 import { cn, getDisplayedDates } from '@colanode/ui/lib/utils';
 
 const toUTCDate = (dateParam: Date | string): Date => {
@@ -35,6 +37,7 @@ export const CalendarViewGrid = ({ field }: CalendarViewGridProps) => {
   const database = useDatabase();
   const view = useDatabaseView();
 
+  const language = useTranslationLanguage();
   const defaultClassNames = getDefaultClassNames();
 
   const [month, setMonth] = useState(new Date());
@@ -66,6 +69,7 @@ export const CalendarViewGrid = ({ field }: CalendarViewGridProps) => {
 
   return (
     <DayPicker
+      locale={language === 'es-419' ? es : undefined}
       showOutsideDays
       className="p-3"
       month={month}
@@ -74,7 +78,7 @@ export const CalendarViewGrid = ({ field }: CalendarViewGridProps) => {
       }}
       formatters={{
         formatMonthDropdown: (date) =>
-          date.toLocaleString('default', { month: 'short' }),
+          date.toLocaleString(language === 'es-419' ? 'es-419' : 'default', { month: 'short' }),
       }}
       classNames={{
         root: cn('w-full', defaultClassNames.root),

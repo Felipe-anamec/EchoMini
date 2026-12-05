@@ -13,9 +13,11 @@ import {
 } from '@colanode/ui/components/ui/popover';
 import { Separator } from '@colanode/ui/components/ui/separator';
 import { useDatabase } from '@colanode/ui/contexts/database';
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { useDatabaseView } from '@colanode/ui/contexts/database-view';
 
 export const TableViewSettings = () => {
+  const t = useTranslate();
   const database = useDatabase();
   const view = useDatabaseView();
 
@@ -49,7 +51,7 @@ export const TableViewSettings = () => {
             <Fragment>
               <Separator />
               <div className="flex flex-col gap-2 text-sm">
-                <p className="my-1 font-semibold">Settings</p>
+                <p className="my-1 font-semibold">{t('Settings')}</p>
                 <div
                   className="flex cursor-pointer flex-row items-center gap-1 rounded-md p-0.5 hover:bg-accent"
                   onClick={() => {
@@ -62,7 +64,7 @@ export const TableViewSettings = () => {
                     <Lock className="size-4" />
                   )}
                   <span>
-                    {database.isLocked ? 'Unlock database' : 'Lock database'}
+                    {database.isLocked ? t('Unlock database') : t('Lock database')}
                   </span>
                 </div>
                 {!database.isLocked && (
@@ -74,7 +76,7 @@ export const TableViewSettings = () => {
                     }}
                   >
                     <Trash2 className="size-4" />
-                    <span>Delete view</span>
+                    <span>{t('Delete view')}</span>
                   </div>
                 )}
               </div>
@@ -84,8 +86,8 @@ export const TableViewSettings = () => {
       </Popover>
       {openDelete && (
         <NodeDeleteDialog
-          title="Are you sure you want delete this view?"
-          description="This action cannot be undone. This view will no longer be accessible and all data in the view will be lost."
+          title={t('Are you sure you want delete this view?')}
+          description={t('This action cannot be undone. This view will no longer be accessible and all data in the view will be lost.')}
           id={view.id}
           open={openDelete}
           onOpenChange={setOpenDelete}

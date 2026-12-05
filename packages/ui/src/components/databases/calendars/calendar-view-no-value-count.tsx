@@ -18,6 +18,7 @@ import {
 import { useDatabase } from '@colanode/ui/contexts/database';
 import { useDatabaseView } from '@colanode/ui/contexts/database-view';
 import { useWorkspace } from '@colanode/ui/contexts/workspace';
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { useLiveQuery } from '@colanode/ui/hooks/use-live-query';
 
 interface CalendarViewNoValueCountProps {
@@ -27,6 +28,7 @@ interface CalendarViewNoValueCountProps {
 export const CalendarViewNoValueCount = ({
   field,
 }: CalendarViewNoValueCountProps) => {
+  const t = useTranslate();
   const workspace = useWorkspace();
   const database = useDatabase();
   const view = useDatabaseView();
@@ -62,7 +64,7 @@ export const CalendarViewNoValueCount = ({
           role="presentation"
         >
           <CircleDashed className="size-4" />
-          <p>No {field.name}</p>
+          <p>{t('No')} {field.name}</p>
           <p>({noValueCount.toLocaleString()})</p>
         </div>
       </DialogTrigger>
@@ -70,7 +72,7 @@ export const CalendarViewNoValueCount = ({
         <DialogHeader>
           <DialogTitle>{view.name}</DialogTitle>
           <DialogDescription>
-            Record with no {field.name} value ({noValueCount.toLocaleString()})
+            {t('Record with no {field} value').replace('{field}', field.name)} ({noValueCount.toLocaleString()})
           </DialogDescription>
         </DialogHeader>
         <ScrollArea className="h-96">

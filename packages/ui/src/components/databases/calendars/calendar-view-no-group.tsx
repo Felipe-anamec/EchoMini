@@ -6,11 +6,13 @@ import { FieldSelect } from '@colanode/ui/components/databases/fields/field-sele
 import { Button } from '@colanode/ui/components/ui/button';
 import { useDatabase } from '@colanode/ui/contexts/database';
 import { useDatabaseView } from '@colanode/ui/contexts/database-view';
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { useWorkspace } from '@colanode/ui/contexts/workspace';
 
 const calendarGroupFields: FieldType[] = ['date', 'created_at', 'updated_at'];
 
 export const CalendarViewNoGroup = () => {
+  const t = useTranslate();
   const workspace = useWorkspace();
   const database = useDatabase();
   const view = useDatabaseView();
@@ -37,7 +39,7 @@ export const CalendarViewNoGroup = () => {
       {possibleGroupByFields.length > 0 ? (
         <div className="flex flex-col items-center gap-4">
           <p className="text-sm">
-            Please select a group you want to group the calendar by.
+            {t('Please select a group you want to group the calendar by.')}
           </p>
           <div className="w-90">
             <FieldSelect
@@ -50,13 +52,12 @@ export const CalendarViewNoGroup = () => {
       ) : (
         <div className="flex flex-col items-center gap-4">
           <p className="text-sm">
-            There is no field that can be used to group the calendar by. Please
-            create a new field that can be used to group the calendar by.
+            {t('There is no field that can be used to group the calendar by. Please create a new field that can be used to group the calendar by.')}
           </p>
           <FieldCreatePopover
             button={
               <Button variant="outline" size="sm">
-                Add field
+                {t('Add field')}
               </Button>
             }
             types={calendarGroupFields}

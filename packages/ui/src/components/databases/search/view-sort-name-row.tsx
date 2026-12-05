@@ -10,6 +10,7 @@ import {
 } from '@colanode/ui/components/ui/dropdown-menu';
 import { useDatabase } from '@colanode/ui/contexts/database';
 import { useDatabaseView } from '@colanode/ui/contexts/database-view';
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { useViewSort } from '@colanode/ui/hooks/use-view-sort';
 
 interface ViewSortNameRowProps {
@@ -17,6 +18,7 @@ interface ViewSortNameRowProps {
 }
 
 export const ViewSortNameRow = ({ sort }: ViewSortNameRowProps) => {
+  const t = useTranslate();
   const database = useDatabase();
   const view = useDatabaseView();
 
@@ -29,12 +31,12 @@ export const ViewSortNameRow = ({ sort }: ViewSortNameRowProps) => {
     <div className="flex flex-row items-center gap-3 text-sm">
       <div className="flex flex-row items-center gap-0.5 p-1">
         <Type className="size-4" />
-        <p>{database.nameField?.name ?? 'Name'}</p>
+        <p>{database.nameField?.name ?? t('Name')}</p>
       </div>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <div className="flex grow flex-row items-center gap-1 rounded-md p-1 font-semibold cursor-pointer hover:bg-accent">
-            <p>{sort.direction === 'asc' ? 'Ascending' : 'Descending'}</p>
+            <p>{sort.direction === 'asc' ? t('Ascending') : t('Descending')}</p>
             <ChevronDown className="h-4 w-4 text-muted-foreground" />
           </div>
         </DropdownMenuTrigger>
@@ -48,7 +50,7 @@ export const ViewSortNameRow = ({ sort }: ViewSortNameRowProps) => {
               });
             }}
           >
-            <p>Ascending</p>
+            <p>{t('Ascending')}</p>
           </DropdownMenuItem>
           <DropdownMenuItem
             className="cursor-pointer"
@@ -59,7 +61,7 @@ export const ViewSortNameRow = ({ sort }: ViewSortNameRowProps) => {
               });
             }}
           >
-            <p>Descending</p>
+            <p>{t('Descending')}</p>
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>

@@ -11,9 +11,11 @@ import {
   PopoverTrigger,
 } from '@colanode/ui/components/ui/popover';
 import { useDatabase } from '@colanode/ui/contexts/database';
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { useDatabaseView } from '@colanode/ui/contexts/database-view';
 
 export const ViewSorts = () => {
+  const t = useTranslate();
   const database = useDatabase();
   const view = useDatabaseView();
 
@@ -35,7 +37,7 @@ export const ViewSorts = () => {
           size="sm"
           className="border-dashed text-xs text-muted-foreground"
         >
-          Sorts ({view.sorts.length})
+          {t('Sorts')} ({view.sorts.length})
         </Button>
       </PopoverTrigger>
       <PopoverContent className="flex flex-col gap-2 p-2">
@@ -54,7 +56,7 @@ export const ViewSorts = () => {
         <ViewSortAddPopover>
           <button className="flex cursor-pointer flex-row items-center gap-1 rounded-lg p-1 text-sm text-muted-foreground hover:bg-accent">
             <Plus className="size-4" />
-            Add sort
+            {t('Add sort')}
           </button>
         </ViewSortAddPopover>
       </PopoverContent>

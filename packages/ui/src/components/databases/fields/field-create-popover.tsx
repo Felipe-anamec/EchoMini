@@ -30,6 +30,7 @@ import {
 } from '@colanode/ui/components/ui/popover';
 import { Spinner } from '@colanode/ui/components/ui/spinner';
 import { useDatabase } from '@colanode/ui/contexts/database';
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { useWorkspace } from '@colanode/ui/contexts/workspace';
 
 const formSchema = z.object({
@@ -74,6 +75,7 @@ export const FieldCreatePopover = ({
   onSuccess,
   types,
 }: FieldCreatePopoverProps) => {
+  const t = useTranslate();
   const [open, setOpen] = useState(false);
   const workspace = useWorkspace();
   const database = useDatabase();
@@ -157,7 +159,7 @@ export const FieldCreatePopover = ({
       }
     },
     onError: (error) => {
-      toast.error(error.message as string);
+      toast.error(t(error.message as string));
     },
   });
 
@@ -185,7 +187,7 @@ export const FieldCreatePopover = ({
                     field.state.meta.isTouched && !field.state.meta.isValid;
                   return (
                     <Field data-invalid={isInvalid}>
-                      <FieldLabel htmlFor={field.name}>Name</FieldLabel>
+                      <FieldLabel htmlFor={field.name}>{t('Name')}</FieldLabel>
                       <Input
                         id={field.name}
                         name={field.name}
@@ -193,7 +195,7 @@ export const FieldCreatePopover = ({
                         onBlur={field.handleBlur}
                         onChange={(e) => field.handleChange(e.target.value)}
                         aria-invalid={isInvalid}
-                        placeholder="Field name"
+                        placeholder={t('Field name')}
                       />
                       {isInvalid && (
                         <FieldError errors={field.state.meta.errors} />
@@ -206,7 +208,7 @@ export const FieldCreatePopover = ({
                 name="type"
                 children={(field) => (
                   <Field>
-                    <FieldLabel htmlFor={field.name}>Field type</FieldLabel>
+                    <FieldLabel htmlFor={field.name}>{t('Field type')}</FieldLabel>
                     <FieldTypeSelect
                       value={field.state.value}
                       onChange={(value) =>
@@ -224,7 +226,7 @@ export const FieldCreatePopover = ({
                   name="relationDatabaseId"
                   children={(field) => (
                     <Field>
-                      <FieldLabel htmlFor={field.name}>Database</FieldLabel>
+                      <FieldLabel htmlFor={field.name}>{t('Database')}</FieldLabel>
                       <DatabaseSelect
                         id={field.state.value}
                         onChange={(value) => field.handleChange(value)}
@@ -242,11 +244,11 @@ export const FieldCreatePopover = ({
               size="sm"
               onClick={handleCancelClick}
             >
-              Cancel
+              {t('Cancel')}
             </Button>
             <Button type="submit" size="sm" disabled={isPending}>
               {isPending && <Spinner className="mr-1" />}
-              Create
+              {t('Create')}
             </Button>
           </div>
         </form>

@@ -19,9 +19,11 @@ import { ViewUpdatedAtFieldFilter } from '@colanode/ui/components/databases/sear
 import { ViewUpdatedByFieldFilter } from '@colanode/ui/components/databases/search/view-updated-by-field-filter';
 import { ViewUrlFieldFilter } from '@colanode/ui/components/databases/search/view-url-field-filter';
 import { useDatabase } from '@colanode/ui/contexts/database';
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { useDatabaseView } from '@colanode/ui/contexts/database-view';
 
 export const ViewFilters = () => {
+  const t = useTranslate();
   const database = useDatabase();
   const view = useDatabaseView();
 
@@ -177,7 +179,7 @@ export const ViewFilters = () => {
       <ViewFilterAddPopover>
         <button className="flex cursor-pointer flex-row items-center gap-1 rounded-lg p-1 text-sm text-muted-foreground hover:bg-accent">
           <Plus className="size-4" />
-          Add filter
+          {t('Add filter')}
         </button>
       </ViewFilterAddPopover>
     </div>

@@ -17,6 +17,7 @@ import { useDatabase } from '@colanode/ui/contexts/database';
 import { useWorkspace } from '@colanode/ui/contexts/workspace';
 import { selectOptionColors } from '@colanode/ui/lib/databases';
 import { applyNodeTransaction } from '@colanode/ui/lib/nodes';
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { cn } from '@colanode/ui/lib/utils';
 
 interface SelectOptionSettingsPopoverProps {
@@ -28,6 +29,7 @@ export const SelectOptionSettingsPopover = ({
   fieldId,
   option,
 }: SelectOptionSettingsPopoverProps) => {
+  const t = useTranslate();
   const workspace = useWorkspace();
   const database = useDatabase();
 
@@ -142,7 +144,7 @@ export const SelectOptionSettingsPopover = ({
                 }}
               >
                 <span className={cn('h-4 w-4 rounded-md', color.class)} />
-                <span>{color.label}</span>
+                <span>{t(color.label)}</span>
               </div>
             );
           })}

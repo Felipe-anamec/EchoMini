@@ -10,6 +10,7 @@ import {
   DropdownMenuTrigger,
 } from '@colanode/ui/components/ui/dropdown-menu';
 import { useDatabaseView } from '@colanode/ui/contexts/database-view';
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { useViewSort } from '@colanode/ui/hooks/use-view-sort';
 
 interface ViewSortFieldRowProps {
@@ -18,6 +19,7 @@ interface ViewSortFieldRowProps {
 }
 
 export const ViewSortFieldRow = ({ sort, field }: ViewSortFieldRowProps) => {
+  const t = useTranslate();
   const view = useDatabaseView();
 
   const { updateSort, removeSort } = useViewSort({
@@ -34,7 +36,7 @@ export const ViewSortFieldRow = ({ sort, field }: ViewSortFieldRowProps) => {
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <div className="flex grow flex-row items-center gap-1 rounded-md p-1 font-semibold cursor-pointer hover:bg-accent">
-            <p>{sort.direction === 'asc' ? 'Ascending' : 'Descending'}</p>
+            <p>{sort.direction === 'asc' ? t('Ascending') : t('Descending')}</p>
             <ChevronDown className="h-4 w-4 text-muted-foreground" />
           </div>
         </DropdownMenuTrigger>
@@ -48,7 +50,7 @@ export const ViewSortFieldRow = ({ sort, field }: ViewSortFieldRowProps) => {
               });
             }}
           >
-            <p>Ascending</p>
+            <p>{t('Ascending')}</p>
           </DropdownMenuItem>
           <DropdownMenuItem
             className="cursor-pointer"
@@ -59,7 +61,7 @@ export const ViewSortFieldRow = ({ sort, field }: ViewSortFieldRowProps) => {
               });
             }}
           >
-            <p>Descending</p>
+            <p>{t('Descending')}</p>
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>

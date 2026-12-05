@@ -9,6 +9,7 @@ import {
 } from '@colanode/ui/components/ui/alert-dialog';
 import { Button } from '@colanode/ui/components/ui/button';
 import { useDatabase } from '@colanode/ui/contexts/database';
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { useWorkspace } from '@colanode/ui/contexts/workspace';
 
 interface FieldDeleteDialogProps {
@@ -22,6 +23,7 @@ export const FieldDeleteDialog = ({
   open,
   onOpenChange,
 }: FieldDeleteDialogProps) => {
+  const t = useTranslate();
   const workspace = useWorkspace();
   const database = useDatabase();
 
@@ -30,15 +32,14 @@ export const FieldDeleteDialog = ({
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>
-            Are you sure you want delete this field?
+            {t('Are you sure you want delete this field?')}
           </AlertDialogTitle>
           <AlertDialogDescription>
-            This action cannot be undone. This field will no longer be
-            accessible and all data in the field will be lost.
+            {t('This action cannot be undone. This field will no longer be accessible and all data in the field will be lost.')}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>{t('Cancel')}</AlertDialogCancel>
           <Button
             variant="destructive"
             onClick={async () => {
@@ -54,7 +55,7 @@ export const FieldDeleteDialog = ({
               onOpenChange(false);
             }}
           >
-            Delete
+            {t('Delete')}
           </Button>
         </AlertDialogFooter>
       </AlertDialogContent>

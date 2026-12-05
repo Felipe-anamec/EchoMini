@@ -22,6 +22,7 @@ import {
   ScrollViewport,
   ScrollBar,
 } from '@colanode/ui/components/ui/scroll-area';
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { cn } from '@colanode/ui/lib/utils';
 
 interface FieldTypeOption {
@@ -103,6 +104,7 @@ export const FieldTypeSelect = ({
   onChange,
   types,
 }: FieldTypeSelectProps) => {
+  const t = useTranslate();
   const [open, setOpen] = useState(false);
   const filteredFieldTypes = fieldTypes.filter((fieldType) =>
     types ? types.includes(fieldType.type) : true
@@ -121,16 +123,16 @@ export const FieldTypeSelect = ({
           <span className="flex flex-row items-center gap-1">
             <FieldIcon type={value as FieldType} className="size-4" />
             {value
-              ? fieldTypes.find((fieldType) => fieldType.type === value)?.name
-              : 'Select field type...'}
+              ? t(fieldTypes.find((fieldType) => fieldType.type === value)?.name ?? '')
+               : t('Select field type...')}
           </span>
           <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-96 p-1 overflow-hidden">
         <Command className="min-h-min">
-          <CommandInput placeholder="Search field types..." className="h-9" />
-          <CommandEmpty>No field type found.</CommandEmpty>
+          <CommandInput placeholder={t('Search field types...')} className="h-9" />
+          <CommandEmpty>{t('No field type found.')}</CommandEmpty>
           <ScrollArea className="h-80">
             <ScrollViewport>
               <CommandList className="max-h-none overflow-hidden">
@@ -138,7 +140,7 @@ export const FieldTypeSelect = ({
                   {filteredFieldTypes.map((fieldType) => (
                     <CommandItem
                       key={fieldType.type}
-                      value={`${fieldType.type} - ${fieldType.name}`}
+                      value={`${fieldType.type} - ${t(fieldType.name)}`}
                       onSelect={() => {
                         onChange(fieldType.type);
                         setOpen(false);

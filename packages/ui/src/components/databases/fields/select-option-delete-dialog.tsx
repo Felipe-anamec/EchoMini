@@ -9,6 +9,7 @@ import {
 } from '@colanode/ui/components/ui/alert-dialog';
 import { Button } from '@colanode/ui/components/ui/button';
 import { useDatabase } from '@colanode/ui/contexts/database';
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { useWorkspace } from '@colanode/ui/contexts/workspace';
 
 interface SelectOptionDeleteDialogProps {
@@ -24,6 +25,7 @@ export const SelectOptionDeleteDialog = ({
   open,
   onOpenChange,
 }: SelectOptionDeleteDialogProps) => {
+  const t = useTranslate();
   const workspace = useWorkspace();
   const database = useDatabase();
 
@@ -32,15 +34,14 @@ export const SelectOptionDeleteDialog = ({
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>
-            Are you sure you want delete this select option?
+            {t('Are you sure you want delete this select option?')}
           </AlertDialogTitle>
           <AlertDialogDescription>
-            This action cannot be undone. This option will no longer be
-            accessible and all data in the option will be lost.
+            {t('This action cannot be undone. This option will no longer be accessible and all data in the option will be lost.')}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>{t('Cancel')}</AlertDialogCancel>
           <Button
             variant="destructive"
             onClick={() => {
@@ -76,7 +77,7 @@ export const SelectOptionDeleteDialog = ({
               onOpenChange(false);
             }}
           >
-            Delete
+            {t('Delete')}
           </Button>
         </AlertDialogFooter>
       </AlertDialogContent>

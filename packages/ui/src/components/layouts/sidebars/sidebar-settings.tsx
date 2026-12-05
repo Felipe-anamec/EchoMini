@@ -1,5 +1,6 @@
 import { count, inArray, useLiveQuery } from '@tanstack/react-db';
 import {
+  Bot,
   Download,
   Info,
   LogOut,
@@ -16,9 +17,11 @@ import { Link } from '@colanode/ui/components/ui/link';
 import { Separator } from '@colanode/ui/components/ui/separator';
 import { useApp } from '@colanode/ui/contexts/app';
 import { useLanguage } from '@colanode/ui/contexts/language';
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { useWorkspace } from '@colanode/ui/contexts/workspace';
 
 export const SidebarSettings = () => {
+  const t = useTranslate();
   const app = useApp();
   const workspace = useWorkspace();
   const { messages } = useLanguage();
@@ -114,6 +117,11 @@ export const SidebarSettings = () => {
               icon={Palette}
               isActive={isActive}
             />
+          )}
+        </Link>
+        <Link from="/workspace/$userId" to="local-ai">
+          {({ isActive }) => (
+            <SidebarSettingsItem title={t('Local AI')} icon={Bot} isActive={isActive} />
           )}
         </Link>
         <Link from="/workspace/$userId" to="info">

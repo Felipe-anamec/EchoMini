@@ -431,7 +431,32 @@ export const es419: Readonly<Record<string, string>> = {
   "Create pages and databases to organize your work.": "Crea páginas y bases de datos para organizar tu trabajo.",
   "Create your first space to get started.": "Crea tu primer espacio para comenzar.",
   "Home": "Inicio",
-  "Comment": "Comentario"
+  "Comment": "Comentario",
+  "Local AI": "IA local",
+  "Use a model running on your own server. Only the prompt you enter is sent to the selected provider.": "Usa un modelo ejecutado en tu propio servidor. Solo se envía al proveedor seleccionado el texto que ingresas.",
+  "Only workspace administrators can use local AI in this release.": "En esta versión, solo los administradores del espacio de trabajo pueden usar IA local.",
+  "AI provider": "Proveedor de IA",
+  "Connect and load models": "Conectar y cargar modelos",
+  "Connected": "Conectado",
+  "No models available. Install or load a model in the provider first.": "No hay modelos disponibles. Primero instala o carga un modelo en el proveedor.",
+  "Model": "Modelo",
+  "Select a model": "Selecciona un modelo",
+  "Saved model": "Modelo guardado",
+  "Provider addresses and access tokens are controlled by the server administrator. No cloud fallback is used.": "El administrador del servidor controla las direcciones y los tokens de acceso. No se usan servicios en la nube como alternativa.",
+  "Test your model": "Prueba tu modelo",
+  "Write a prompt...": "Escribe una instrucción...",
+  "Send": "Enviar",
+  "Waiting for local AI...": "Esperando respuesta de la IA local...",
+  "Response": "Respuesta",
+  "The model returned an empty response.": "El modelo devolvió una respuesta vacía.",
+  "Local AI endpoint is invalid.": "La dirección del proveedor de IA local no es válida.",
+  "Local AI returned an invalid response.": "La IA local devolvió una respuesta no válida.",
+  "Local AI response is too large.": "La respuesta de la IA local es demasiado grande.",
+  "Local AI is disabled on this server.": "La IA local está desactivada en este servidor.",
+  "Local AI provider rejected the request.": "El proveedor de IA local rechazó la solicitud.",
+  "Could not connect to the local AI provider or read its response.": "No se pudo conectar con el proveedor de IA local o leer su respuesta.",
+  "Local AI is busy. Try again shortly.": "La IA local está ocupada. Inténtalo nuevamente en unos momentos.",
+  "Local AI request failed.": "La solicitud a la IA local falló."
 };
 
 export const es419MutationErrors: Readonly<Record<string, string>> = {

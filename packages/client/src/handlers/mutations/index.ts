@@ -39,6 +39,7 @@ import { SpaceChildReorderMutationHandler } from './spaces/space-child-reorder';
 import { UserRoleUpdateMutationHandler } from './users/user-role-update';
 import { UserStorageUpdateMutationHandler } from './users/user-storage-update';
 import { UsersCreateMutationHandler } from './users/users-create';
+import { LocalAiMutationHandler } from './workspaces/local-ai';
 import { WorkspaceCreateMutationHandler } from './workspaces/workspace-create';
 import { WorkspaceDeleteMutationHandler } from './workspaces/workspace-delete';
 import { WorkspaceUpdateMutationHandler } from './workspaces/workspace-update';
@@ -72,6 +73,7 @@ export const buildMutationHandlerMap = (
     'server.sync': new ServerSyncMutationHandler(app),
     'user.role.update': new UserRoleUpdateMutationHandler(app),
     'users.create': new UsersCreateMutationHandler(app),
+    'local.ai.request': new LocalAiMutationHandler(app),
     'workspace.create': new WorkspaceCreateMutationHandler(app),
     'workspace.update': new WorkspaceUpdateMutationHandler(app),
     'avatar.upload': new AvatarUploadMutationHandler(app),

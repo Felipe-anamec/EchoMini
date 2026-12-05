@@ -4,6 +4,7 @@ import { accountAuthenticator } from '@colanode/server/api/client/plugins/accoun
 import { workspaceAuthenticator } from '@colanode/server/api/client/plugins/workspace-auth';
 
 import { fileRoutes } from './files';
+import { localAiRoute } from './local-ai';
 import { mutationsRoutes } from './mutations';
 import { userRoutes } from './users';
 import { workspaceCreateRoute } from './workspace-create';
@@ -23,6 +24,7 @@ export const workspaceRoutes: FastifyPluginCallback = (instance, _, done) => {
       subInstance.register(workspaceDeleteRoute);
       subInstance.register(workspaceGetRoute);
       subInstance.register(workspaceUpdateRoute);
+      subInstance.register(localAiRoute);
 
       subInstance.register(fileRoutes, { prefix: '/files' });
       subInstance.register(userRoutes, { prefix: '/users' });

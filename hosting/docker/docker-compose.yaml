@@ -79,6 +79,8 @@ services:
   server:
     image: ghcr.io/colanode/server:latest
     container_name: colanode_server
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'
     restart: always
     depends_on:
       - postgres
@@ -94,6 +96,11 @@ services:
       #   must be changed inside the JSON file
       # ------------------------------------------------------------------
       NODE_ENV: production
+      ECHOMINI_AI_LOCAL_ENABLED: '${ECHOMINI_AI_LOCAL_ENABLED:-true}'
+      ECHOMINI_OLLAMA_URL: '${ECHOMINI_OLLAMA_URL:-http://host.docker.internal:11434/v1}'
+      ECHOMINI_LMSTUDIO_URL: '${ECHOMINI_LMSTUDIO_URL:-http://host.docker.internal:1234/v1}'
+      ECHOMINI_OLLAMA_TOKEN: '${ECHOMINI_OLLAMA_TOKEN:-}'
+      ECHOMINI_LMSTUDIO_TOKEN: '${ECHOMINI_LMSTUDIO_TOKEN:-}'
 
       # Required env:// secrets (default configuration references these as env://VAR)
       POSTGRES_URL: postgres://colanode_user:postgrespass123@postgres:5432/colanode_db

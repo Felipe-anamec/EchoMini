@@ -148,7 +148,18 @@ export const modalNodeRouteMask = createRouteMask({
   },
 });
 
+export const localAiRouteMask = createRouteMask({
+  routeTree,
+  from: '/workspace/$userId/local-ai',
+  to: '/$workspaceId/local-ai',
+  params: (ctx) => {
+    const workspace = collections.workspaces.get(ctx.userId);
+    return { workspaceId: workspace?.workspaceId ?? 'unknown' };
+  },
+});
+
 export const routeMasks = [
+  localAiRouteMask,
   workspaceRouteMask,
   workspaceHomeRouteMask,
   nodeRouteMask,

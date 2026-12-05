@@ -27,6 +27,7 @@ import {
   workspaceHomeMaskRoute,
   workspaceHomeRoute,
 } from '@colanode/ui/routes/workspace/home';
+import { localAiMaskRoute, localAiRoute } from '@colanode/ui/routes/workspace/local-ai';
 import { infoMaskRoute, infoRoute } from '@colanode/ui/routes/workspace/info';
 import {
   logoutMaskRoute,
@@ -67,6 +68,7 @@ export const routeTree = rootRoute.addChildren([
     logoutRoute,
     infoRoute,
     appAppearanceRoute,
+    localAiRoute,
   ]),
   workspaceMaskRoute.addChildren([
     workspaceRedirectMaskRoute,
@@ -80,6 +82,7 @@ export const routeTree = rootRoute.addChildren([
     logoutMaskRoute,
     infoMaskRoute,
     appAppearanceMaskRoute,
+    localAiMaskRoute,
   ]),
 ]);
 

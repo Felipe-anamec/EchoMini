@@ -15,11 +15,14 @@ import { SidebarSettingsItem } from '@colanode/ui/components/layouts/sidebars/si
 import { Link } from '@colanode/ui/components/ui/link';
 import { Separator } from '@colanode/ui/components/ui/separator';
 import { useApp } from '@colanode/ui/contexts/app';
+import { useLanguage } from '@colanode/ui/contexts/language';
 import { useWorkspace } from '@colanode/ui/contexts/workspace';
 
 export const SidebarSettings = () => {
   const app = useApp();
   const workspace = useWorkspace();
+  const { messages } = useLanguage();
+  const { settings } = messages;
 
   const pendingUploadsQuery = useLiveQuery(
     (q) =>
@@ -43,11 +46,11 @@ export const SidebarSettings = () => {
   return (
     <div className="flex flex-col gap-4 h-full px-2 group/sidebar">
       <div className="flex w-full min-w-0 flex-col gap-1">
-        <SidebarHeader title="Workspace settings" />
+        <SidebarHeader title={settings.workspace} />
         <Link from="/workspace/$userId" to="settings">
           {({ isActive }) => (
             <SidebarSettingsItem
-              title="General"
+              title={settings.general}
               icon={Settings}
               isActive={isActive}
             />
@@ -57,7 +60,7 @@ export const SidebarSettings = () => {
         <Link from="/workspace/$userId" to="users">
           {({ isActive }) => (
             <SidebarSettingsItem
-              title="Users"
+              title={settings.users}
               icon={Users}
               isActive={isActive}
             />
@@ -66,7 +69,7 @@ export const SidebarSettings = () => {
         <Link from="/workspace/$userId" to="uploads">
           {({ isActive }) => (
             <SidebarSettingsItem
-              title="Uploads"
+              title={settings.uploads}
               icon={Upload}
               isActive={isActive}
               unreadBadge={{
@@ -82,7 +85,7 @@ export const SidebarSettings = () => {
           <Link from="/workspace/$userId" to="downloads">
             {({ isActive }) => (
               <SidebarSettingsItem
-                title="Downloads"
+                title={settings.downloads}
                 icon={Download}
                 isActive={isActive}
               />
@@ -91,11 +94,11 @@ export const SidebarSettings = () => {
         )}
       </div>
       <div className="flex w-full min-w-0 flex-col gap-1">
-        <SidebarHeader title="Account settings" />
+        <SidebarHeader title={settings.account} />
         <Link from="/workspace/$userId" to="account">
           {({ isActive }) => (
             <SidebarSettingsItem
-              title="General"
+              title={settings.general}
               icon={Settings}
               isActive={isActive}
             />
@@ -103,11 +106,11 @@ export const SidebarSettings = () => {
         </Link>
       </div>
       <div className="flex w-full min-w-0 flex-col gap-1">
-        <SidebarHeader title="App settings" />
+        <SidebarHeader title={settings.app} />
         <Link from="/workspace/$userId" to="appearance">
           {({ isActive }) => (
             <SidebarSettingsItem
-              title="Appearance"
+              title={messages.appearance}
               icon={Palette}
               isActive={isActive}
             />
@@ -116,7 +119,7 @@ export const SidebarSettings = () => {
         <Link from="/workspace/$userId" to="info">
           {({ isActive }) => (
             <SidebarSettingsItem
-              title="Info"
+              title={settings.info}
               icon={Info}
               isActive={isActive}
             />
@@ -128,7 +131,7 @@ export const SidebarSettings = () => {
         <Link from="/workspace/$userId" to="logout">
           {({ isActive }) => (
             <SidebarSettingsItem
-              title="Logout"
+              title={settings.logout}
               icon={LogOut}
               isActive={isActive}
             />

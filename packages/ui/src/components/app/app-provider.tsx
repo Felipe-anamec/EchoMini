@@ -4,6 +4,7 @@ import { AppInitOutput, AppType } from '@colanode/client/types';
 import { build } from '@colanode/core';
 import { collections } from '@colanode/ui/collections';
 import { AppAssets } from '@colanode/ui/components/app/app-assets';
+import { AppLanguageProvider } from '@colanode/ui/components/app/app-language-provider';
 import { AppLayout } from '@colanode/ui/components/app/app-layout';
 import { AppLoading } from '@colanode/ui/components/app/app-loading';
 import { AppReset } from '@colanode/ui/components/app/app-reset';
@@ -47,9 +48,11 @@ export const AppProvider = ({ type }: AppProviderProps) => {
         {initOutput === null && <AppLoading />}
         {initOutput === 'reset' && <AppReset />}
         {initOutput === 'success' && (
-          <RadarProvider>
-            <AppLayout type={type} />
-          </RadarProvider>
+          <AppLanguageProvider>
+            <RadarProvider>
+              <AppLayout type={type} />
+            </RadarProvider>
+          </AppLanguageProvider>
         )}
       </AppThemeProvider>
     </AppContext.Provider>

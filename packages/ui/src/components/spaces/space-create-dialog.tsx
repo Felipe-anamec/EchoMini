@@ -14,6 +14,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@colanode/ui/components/ui/dialog';
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { useWorkspace } from '@colanode/ui/contexts/workspace';
 
 interface SpaceCreateDialogProps {
@@ -25,6 +26,7 @@ export const SpaceCreateDialog = ({
   open,
   onOpenChange,
 }: SpaceCreateDialogProps) => {
+  const t = useTranslate();
   const workspace = useWorkspace();
 
   const { mutate } = useMutation({
@@ -82,14 +84,14 @@ export const SpaceCreateDialog = ({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="w-xl max-w-full">
         <DialogHeader>
-          <DialogTitle>Create space</DialogTitle>
+          <DialogTitle>{t('Create space')}</DialogTitle>
           <DialogDescription>
-            Create a new space to collaborate with your peers
+            {t('Create a new space to collaborate with your peers')}
           </DialogDescription>
         </DialogHeader>
         <SpaceForm
           onSubmit={(values) => mutate(values)}
-          submitText="Create"
+          submitText={t('Create')}
           onCancel={() => onOpenChange(false)}
         />
       </DialogContent>

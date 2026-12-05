@@ -29,6 +29,7 @@ import {
   ScrollViewport,
   ScrollBar,
 } from '@colanode/ui/components/ui/scroll-area';
+import { translate, useTranslate } from '@colanode/ui/contexts/translate';
 import { updateScrollView } from '@colanode/ui/lib/utils';
 
 interface CommanderOptions {
@@ -48,9 +49,12 @@ const filterCommands = ({
   commands.filter((command) => {
     if (query.length > 0) {
       const search = query.toLowerCase();
+      const language = document.documentElement.lang;
       return (
         command.name.toLowerCase().includes(search) ||
         command.description.toLowerCase().includes(search) ||
+        translate(language, command.name).toLowerCase().includes(search) ||
+        translate(language, command.description).toLowerCase().includes(search) ||
         (command.keywords &&
           command.keywords.some((keyword: string) => keyword.includes(search)))
       );
@@ -69,6 +73,7 @@ const CommandList = ({
   range: Range;
   props: SuggestionProps<EditorCommand>;
 }) => {
+  const t = useTranslate();
   const [selectedIndex, setSelectedIndex] = useState(0);
 
   const { refs, floatingStyles, update } = useFloating({
@@ -174,9 +179,9 @@ const CommandList = ({
                       <item.icon className="size-4 text-foreground" />
                     </div>
                     <div className="flex-1">
-                      <p className="font-medium">{item.name}</p>
+                      <p className="font-medium">{t(item.name)}</p>
                       <p className="text-sm text-muted-foreground">
-                        {item.description}
+                        {t(item.description)}
                       </p>
                     </div>
                   </button>

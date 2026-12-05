@@ -15,6 +15,7 @@ import { ChannelCreateDialog } from '@colanode/ui/components/channels/channel-cr
 import { DatabaseCreateDialog } from '@colanode/ui/components/databases/database-create-dialog';
 import { FolderCreateDialog } from '@colanode/ui/components/folders/folder-create-dialog';
 import { PageCreateDialog } from '@colanode/ui/components/pages/page-create-dialog';
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -29,6 +30,7 @@ interface SpaceSidebarDropdownProps {
 }
 
 export const SpaceSidebarDropdown = ({ space }: SpaceSidebarDropdownProps) => {
+  const t = useTranslate();
   const navigate = useNavigate({ from: '/workspace/$userId' });
 
   const [openCreatePage, setOpenCreatePage] = useState(false);
@@ -45,35 +47,35 @@ export const SpaceSidebarDropdown = ({ space }: SpaceSidebarDropdownProps) => {
           </button>
         </DropdownMenuTrigger>
         <DropdownMenuContent className="ml-1 w-72">
-          <DropdownMenuLabel>{space.name ?? 'Unnamed'}</DropdownMenuLabel>
+          <DropdownMenuLabel>{space.name ?? t('Unnamed')}</DropdownMenuLabel>
           <DropdownMenuSeparator />
           <DropdownMenuItem
             onSelect={() => setOpenCreatePage(true)}
             className="flex flex-row items-center gap-2 cursor-pointer"
           >
             <StickyNote className="size-4" />
-            <span>Add page</span>
+            <span>{t('Add page')}</span>
           </DropdownMenuItem>
           <DropdownMenuItem
             onSelect={() => setOpenCreateChannel(true)}
             className="flex flex-row items-center gap-2 cursor-pointer"
           >
             <MessageCircle className="size-4" />
-            <span>Add channel</span>
+            <span>{t('Add channel')}</span>
           </DropdownMenuItem>
           <DropdownMenuItem
             onSelect={() => setOpenCreateDatabase(true)}
             className="flex flex-row items-center gap-2 cursor-pointer"
           >
             <Database className="size-4" />
-            <span>Add database</span>
+            <span>{t('Add database')}</span>
           </DropdownMenuItem>
           <DropdownMenuItem
             onSelect={() => setOpenCreateFolder(true)}
             className="flex flex-row items-center gap-2 cursor-pointer"
           >
             <Folder className="size-4" />
-            <span>Add folder</span>
+            <span>{t('Add folder')}</span>
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem
@@ -86,7 +88,7 @@ export const SpaceSidebarDropdown = ({ space }: SpaceSidebarDropdownProps) => {
             className="flex flex-row items-center gap-2 cursor-pointer"
           >
             <Settings className="size-4" />
-            <span>Settings</span>
+            <span>{t('Settings')}</span>
           </DropdownMenuItem>
           <DropdownMenuItem
             onClick={() =>
@@ -98,7 +100,7 @@ export const SpaceSidebarDropdown = ({ space }: SpaceSidebarDropdownProps) => {
             className="flex flex-row items-center gap-2 cursor-pointer"
           >
             <Plus className="size-4" />
-            <span>Add collaborators</span>
+            <span>{t('Add collaborators')}</span>
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>

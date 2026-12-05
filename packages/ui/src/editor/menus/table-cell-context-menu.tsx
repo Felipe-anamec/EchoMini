@@ -25,6 +25,7 @@ import {
   ContextMenuTrigger,
 } from '@colanode/ui/components/ui/context-menu';
 import { editorColors } from '@colanode/ui/lib/editor';
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { cn } from '@colanode/ui/lib/utils';
 
 interface TableCellContextMenuProps extends NodeViewProps {
@@ -37,6 +38,7 @@ export const TableCellContextMenu = ({
   updateAttributes,
   children,
 }: TableCellContextMenuProps) => {
+  const t = useTranslate();
   const textAlign = node.attrs.align ?? 'left';
   const backgroundColor = node.attrs.backgroundColor ?? 'default';
 
@@ -44,21 +46,21 @@ export const TableCellContextMenu = ({
     <ContextMenu>
       <ContextMenuTrigger asChild>{children}</ContextMenuTrigger>
       <ContextMenuContent className="w-52">
-        <ContextMenuLabel>Cell Actions</ContextMenuLabel>
+        <ContextMenuLabel>{t('Cell Actions')}</ContextMenuLabel>
         <ContextMenuSub>
           <ContextMenuSubTrigger className="flex gap-2">
             <AlignJustify className="size-4 text-muted-foreground" />
-            Alignment
+            {t('Alignment')}
           </ContextMenuSubTrigger>
           <ContextMenuSubContent className="w-48">
-            <ContextMenuLabel>Alignment</ContextMenuLabel>
+            <ContextMenuLabel>{t('Alignment')}</ContextMenuLabel>
             <ContextMenuItem
               onSelect={() => updateAttributes({ align: 'left' })}
               className="flex items-center justify-between"
             >
               <div className="flex items-center gap-2">
                 <AlignLeft className="size-4" />
-                Left
+                {t('Left')}
               </div>
               {textAlign === 'left' && <Check className="size-4" />}
             </ContextMenuItem>
@@ -68,7 +70,7 @@ export const TableCellContextMenu = ({
             >
               <div className="flex items-center gap-2">
                 <AlignCenter className="size-4" />
-                Center
+                {t('Center')}
               </div>
               {textAlign === 'center' && <Check className="size-4" />}
             </ContextMenuItem>
@@ -78,7 +80,7 @@ export const TableCellContextMenu = ({
             >
               <div className="flex items-center gap-2">
                 <AlignRight className="size-4" />
-                Right
+                {t('Right')}
               </div>
               {textAlign === 'right' && <Check className="size-4" />}
             </ContextMenuItem>
@@ -87,10 +89,10 @@ export const TableCellContextMenu = ({
         <ContextMenuSub>
           <ContextMenuSubTrigger className="flex gap-2">
             <Highlighter className="size-4 text-muted-foreground" />
-            Background Color
+            {t('Background Color')}
           </ContextMenuSubTrigger>
           <ContextMenuSubContent className="w-48">
-            <ContextMenuLabel>Background Color</ContextMenuLabel>
+            <ContextMenuLabel>{t('Background Color')}</ContextMenuLabel>
             {editorColors.map((color) => (
               <ContextMenuItem
                 key={color.color}
@@ -106,7 +108,7 @@ export const TableCellContextMenu = ({
                       color.bgClass
                     )}
                   />
-                  {color.name}
+                  {t(color.name)}
                 </div>
                 {backgroundColor === color.color && (
                   <Check className="size-4" />
@@ -116,14 +118,14 @@ export const TableCellContextMenu = ({
           </ContextMenuSubContent>
         </ContextMenuSub>
         <ContextMenuSeparator />
-        <ContextMenuLabel>Column Actions</ContextMenuLabel>
+        <ContextMenuLabel>{t('Column Actions')}</ContextMenuLabel>
         <ContextMenuItem
           onSelect={() => {
             editor.chain().addColumnBefore().focus().run();
           }}
         >
           <ArrowLeft className="size-4" />
-          Insert column left
+          {t('Insert column left')}
         </ContextMenuItem>
         <ContextMenuItem
           onSelect={() => {
@@ -131,7 +133,7 @@ export const TableCellContextMenu = ({
           }}
         >
           <ArrowRight className="size-4" />
-          Insert column right
+          {t('Insert column right')}
         </ContextMenuItem>
         <ContextMenuItem
           onSelect={() => {
@@ -139,17 +141,17 @@ export const TableCellContextMenu = ({
           }}
         >
           <Trash className="size-4" />
-          Delete column
+          {t('Delete column')}
         </ContextMenuItem>
         <ContextMenuSeparator />
-        <ContextMenuLabel>Row Actions</ContextMenuLabel>
+        <ContextMenuLabel>{t('Row Actions')}</ContextMenuLabel>
         <ContextMenuItem
           onSelect={() => {
             editor.chain().addRowBefore().focus().run();
           }}
         >
           <ArrowUp className="size-4" />
-          Insert row above
+          {t('Insert row above')}
         </ContextMenuItem>
         <ContextMenuItem
           onSelect={() => {
@@ -157,7 +159,7 @@ export const TableCellContextMenu = ({
           }}
         >
           <ArrowDown className="size-4" />
-          Insert row below
+          {t('Insert row below')}
         </ContextMenuItem>
         <ContextMenuItem
           onSelect={() => {
@@ -165,7 +167,7 @@ export const TableCellContextMenu = ({
           }}
         >
           <Trash className="size-4" />
-          Delete row
+          {t('Delete row')}
         </ContextMenuItem>
       </ContextMenuContent>
     </ContextMenu>

@@ -16,6 +16,7 @@ import {
   ScrollBar,
 } from '@colanode/ui/components/ui/scroll-area';
 import { useWorkspace } from '@colanode/ui/contexts/workspace';
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { useQuery } from '@colanode/ui/hooks/use-query';
 
 interface UserSearchProps {
@@ -24,6 +25,7 @@ interface UserSearchProps {
 }
 
 export const UserSearch = ({ exclude, onSelect }: UserSearchProps) => {
+  const t = useTranslate();
   const workspace = useWorkspace();
 
   const [query, setQuery] = useState('');
@@ -39,10 +41,10 @@ export const UserSearch = ({ exclude, onSelect }: UserSearchProps) => {
       <CommandInput
         value={query}
         onValueChange={setQuery}
-        placeholder="Search users..."
+        placeholder={t('Search users...')}
         className="h-9"
       />
-      <CommandEmpty>No user found.</CommandEmpty>
+      <CommandEmpty>{t('No user found.')}</CommandEmpty>
       <ScrollArea className="h-80">
         <ScrollViewport>
           <CommandList className="max-h-none overflow-hidden">

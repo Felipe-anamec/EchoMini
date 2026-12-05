@@ -26,6 +26,7 @@ import {
   DropdownMenuSubTrigger,
 } from '@colanode/ui/components/ui/dropdown-menu';
 import { editorColors } from '@colanode/ui/lib/editor';
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { cn } from '@colanode/ui/lib/utils';
 
 export const TableCellDropdownMenu = ({
@@ -33,6 +34,7 @@ export const TableCellDropdownMenu = ({
   node,
   updateAttributes,
 }: NodeViewProps) => {
+  const t = useTranslate();
   const textAlign = node.attrs.textAlign ?? 'left';
   const backgroundColor = node.attrs.backgroundColor ?? 'default';
 
@@ -48,21 +50,21 @@ export const TableCellDropdownMenu = ({
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" side="right" className="w-52">
-        <DropdownMenuLabel>Cell Actions</DropdownMenuLabel>
+        <DropdownMenuLabel>{t('Cell Actions')}</DropdownMenuLabel>
         <DropdownMenuSub>
           <DropdownMenuSubTrigger className="flex gap-2">
             <AlignJustify className="size-4 text-muted-foreground" />
-            Alignment
+            {t('Alignment')}
           </DropdownMenuSubTrigger>
           <DropdownMenuSubContent className="w-48">
-            <DropdownMenuLabel>Alignment</DropdownMenuLabel>
+            <DropdownMenuLabel>{t('Alignment')}</DropdownMenuLabel>
             <DropdownMenuItem
               onClick={() => updateAttributes({ align: 'left' })}
               className="flex items-center justify-between"
             >
               <div className="flex items-center gap-2">
                 <AlignLeft className="size-4" />
-                Left
+                {t('Left')}
               </div>
               {textAlign === 'left' && <Check className="size-4" />}
             </DropdownMenuItem>
@@ -72,7 +74,7 @@ export const TableCellDropdownMenu = ({
             >
               <div className="flex items-center gap-2">
                 <AlignCenter className="size-4" />
-                Center
+                {t('Center')}
               </div>
               {textAlign === 'center' && <Check className="size-4" />}
             </DropdownMenuItem>
@@ -82,7 +84,7 @@ export const TableCellDropdownMenu = ({
             >
               <div className="flex items-center gap-2">
                 <AlignRight className="size-4" />
-                Right
+                {t('Right')}
               </div>
               {textAlign === 'right' && <Check className="size-4" />}
             </DropdownMenuItem>
@@ -91,10 +93,10 @@ export const TableCellDropdownMenu = ({
         <DropdownMenuSub>
           <DropdownMenuSubTrigger className="flex gap-2">
             <Highlighter className="size-4 text-muted-foreground" />
-            Background Color
+            {t('Background Color')}
           </DropdownMenuSubTrigger>
           <DropdownMenuSubContent className="w-48">
-            <DropdownMenuLabel>Background Color</DropdownMenuLabel>
+            <DropdownMenuLabel>{t('Background Color')}</DropdownMenuLabel>
             {editorColors.map((color) => (
               <DropdownMenuItem
                 key={color.color}
@@ -110,7 +112,7 @@ export const TableCellDropdownMenu = ({
                       color.bgClass
                     )}
                   />
-                  {color.name}
+                  {t(color.name)}
                 </div>
                 {backgroundColor === color.color && (
                   <Check className="size-4" />
@@ -120,14 +122,14 @@ export const TableCellDropdownMenu = ({
           </DropdownMenuSubContent>
         </DropdownMenuSub>
         <DropdownMenuSeparator />
-        <DropdownMenuLabel>Column Actions</DropdownMenuLabel>
+        <DropdownMenuLabel>{t('Column Actions')}</DropdownMenuLabel>
         <DropdownMenuItem
           onClick={() => {
             editor.chain().addColumnBefore().focus().run();
           }}
         >
           <ArrowLeft className="size-4" />
-          Insert column left
+          {t('Insert column left')}
         </DropdownMenuItem>
         <DropdownMenuItem
           onClick={() => {
@@ -135,7 +137,7 @@ export const TableCellDropdownMenu = ({
           }}
         >
           <ArrowRight className="size-4" />
-          Insert column right
+          {t('Insert column right')}
         </DropdownMenuItem>
         <DropdownMenuItem
           onClick={() => {
@@ -143,17 +145,17 @@ export const TableCellDropdownMenu = ({
           }}
         >
           <Trash className="size-4" />
-          Delete column
+          {t('Delete column')}
         </DropdownMenuItem>
         <DropdownMenuSeparator />
-        <DropdownMenuLabel>Row Actions</DropdownMenuLabel>
+        <DropdownMenuLabel>{t('Row Actions')}</DropdownMenuLabel>
         <DropdownMenuItem
           onClick={() => {
             editor.chain().addRowBefore().focus().run();
           }}
         >
           <ArrowUp className="size-4" />
-          Insert row above
+          {t('Insert row above')}
         </DropdownMenuItem>
         <DropdownMenuItem
           onClick={() => {
@@ -161,7 +163,7 @@ export const TableCellDropdownMenu = ({
           }}
         >
           <ArrowDown className="size-4" />
-          Insert row below
+          {t('Insert row below')}
         </DropdownMenuItem>
         <DropdownMenuItem
           onClick={() => {
@@ -169,7 +171,7 @@ export const TableCellDropdownMenu = ({
           }}
         >
           <Trash className="size-4" />
-          Delete row
+          {t('Delete row')}
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

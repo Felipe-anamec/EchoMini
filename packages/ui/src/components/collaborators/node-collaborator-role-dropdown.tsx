@@ -1,6 +1,7 @@
 import { Check, ChevronDown } from 'lucide-react';
 
 import { NodeRole } from '@colanode/core';
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -53,11 +54,12 @@ export const NodeCollaboratorRoleDropdown = ({
   onChange,
   canEdit,
 }: NodeCollaboratorRoleDropdownProps) => {
+  const t = useTranslate();
   const currentRole = roles.find((role) => role.value === value);
 
   if (!canEdit) {
     return (
-      <p className="p-1 text-sm text-muted-foreground">{currentRole?.name}</p>
+      <p className="p-1 text-sm text-muted-foreground">{currentRole ? t(currentRole.name) : undefined}</p>
     );
   }
 
@@ -65,7 +67,7 @@ export const NodeCollaboratorRoleDropdown = ({
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <p className="flex cursor-pointer flex-row items-center p-1 text-sm text-muted-foreground hover:bg-accent">
-          {currentRole?.name}
+          {currentRole ? t(currentRole.name) : undefined}
           <ChevronDown className="ml-2 size-4 text-muted-foreground" />
         </p>
       </DropdownMenuTrigger>
@@ -80,10 +82,10 @@ export const NodeCollaboratorRoleDropdown = ({
             <div className="flex w-full flex-row items-center justify-between">
               <div className="flex w-full flex-col">
                 <p className="mb-1 text-sm font-medium leading-none">
-                  {role.name}
+                  {t(role.name)}
                 </p>
                 <p className="text-sm text-muted-foreground">
-                  {role.description}
+                  {t(role.description)}
                 </p>
               </div>
               {value === role.value && <Check className="mr-2 size-4" />}

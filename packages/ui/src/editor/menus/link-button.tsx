@@ -10,6 +10,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from '@colanode/ui/components/ui/popover';
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { cn } from '@colanode/ui/lib/utils';
 
 const getUrlFromString = (str: string): string | null => {
@@ -32,6 +33,7 @@ interface LinkButtonProps {
 }
 
 export const LinkButton = ({ editor, isOpen, setIsOpen }: LinkButtonProps) => {
+  const t = useTranslate();
   const state = useEditorState({
     editor,
     selector: ({ editor }) => {
@@ -75,7 +77,7 @@ export const LinkButton = ({ editor, isOpen, setIsOpen }: LinkButtonProps) => {
           }}
         >
           <Input
-            placeholder="Write or paste link"
+            placeholder={t('Write or paste link')}
             className="border-0"
             defaultValue={state?.attributes.href || ''}
           />

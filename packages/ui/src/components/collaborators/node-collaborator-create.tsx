@@ -8,6 +8,7 @@ import { NodeCollaboratorSearch } from '@colanode/ui/components/collaborators/no
 import { Button } from '@colanode/ui/components/ui/button';
 import { Spinner } from '@colanode/ui/components/ui/spinner';
 import { useWorkspace } from '@colanode/ui/contexts/workspace';
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { useMutation } from '@colanode/ui/hooks/use-mutation';
 
 interface NodeCollaboratorCreateProps {
@@ -19,6 +20,7 @@ export const NodeCollaboratorCreate = ({
   nodeId,
   existingCollaborators,
 }: NodeCollaboratorCreateProps) => {
+  const t = useTranslate();
   const workspace = useWorkspace();
   const { mutate, isPending } = useMutation();
 
@@ -66,7 +68,7 @@ export const NodeCollaboratorCreate = ({
           }}
         >
           {isPending && <Spinner className="mr-1" />}
-          Invite
+          {t('Invite')}
         </Button>
       </div>
     </div>

@@ -418,7 +418,20 @@ export const es419: Readonly<Record<string, string>> = {
   "Search emojis...": "Buscar emojis...",
   "Write a message": "Escribe un mensaje",
   "Write something or '/' for commands": "Escribe algo o usa '/' para ver los comandos",
-  "You will need to log in again to continue using Colanode.": "Deberás iniciar sesión nuevamente para continuar usando Colanode."
+  "You will need to log in again to continue using Colanode.": "Deberás iniciar sesión nuevamente para continuar usando Colanode.",
+  "New page": "Nueva página",
+  "New database": "Nueva base de datos",
+  "Create something": "Crea algo nuevo",
+  "Choose a space": "Elige un espacio",
+  "Create a space first": "Primero crea un espacio para organizar tus páginas y bases de datos.",
+  "No writable spaces": "No tienes espacios donde puedas crear contenido.",
+  "Create in this space": "Crear en este espacio",
+  "Space options": "Opciones del espacio",
+  "Get started": "Comienza a trabajar",
+  "Create pages and databases to organize your work.": "Crea páginas y bases de datos para organizar tu trabajo.",
+  "Create your first space to get started.": "Crea tu primer espacio para comenzar.",
+  "Home": "Inicio",
+  "Comment": "Comentario"
 };
 
 export const es419MutationErrors: Readonly<Record<string, string>> = {

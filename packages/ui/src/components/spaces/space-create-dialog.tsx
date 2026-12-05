@@ -20,11 +20,13 @@ import { useWorkspace } from '@colanode/ui/contexts/workspace';
 interface SpaceCreateDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  onCreated?: (space: LocalSpaceNode) => void;
 }
 
 export const SpaceCreateDialog = ({
   open,
   onOpenChange,
+  onCreated,
 }: SpaceCreateDialogProps) => {
   const t = useTranslate();
   const workspace = useWorkspace();
@@ -58,7 +60,7 @@ export const SpaceCreateDialog = ({
       const page: LocalPageNode = {
         id: pageId,
         type: 'page',
-        name: 'Home',
+        name: t('Home'),
         parentId: spaceId,
         rootId: spaceId,
         createdAt: new Date().toISOString(),
@@ -72,8 +74,9 @@ export const SpaceCreateDialog = ({
       nodes.insert([space, page]);
       return space;
     },
-    onSuccess: () => {
+    onSuccess: (space) => {
       onOpenChange(false);
+      onCreated?.(space);
     },
     onError: (error) => {
       toast.error(error.message);

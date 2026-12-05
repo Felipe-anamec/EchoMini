@@ -54,7 +54,7 @@ export const DatabaseCreateDialog = ({
             id: fieldId,
             type: 'text',
             index: generateFractionalIndex(null, null),
-            name: 'Comment',
+            name: t('Comment'),
           },
         },
         rootId: spaceId,
@@ -69,7 +69,7 @@ export const DatabaseCreateDialog = ({
       const view: LocalDatabaseViewNode = {
         id: viewId,
         type: 'database_view',
-        name: 'Default',
+        name: t('Default'),
         index: generateFractionalIndex(null, null),
         layout: 'table',
         parentId: databaseId,

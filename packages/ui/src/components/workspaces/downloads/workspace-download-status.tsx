@@ -3,6 +3,7 @@ import { Check, Clock, X } from 'lucide-react';
 import { buildStyles, CircularProgressbar } from 'react-circular-progressbar';
 
 import { DownloadStatus } from '@colanode/client/types';
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import {
   Tooltip,
   TooltipContent,
@@ -18,6 +19,7 @@ export const WorkspaceDownloadStatus = ({
   status,
   progress,
 }: WorkspaceDownloadStatusProps) => {
+  const t = useTranslate();
   switch (status) {
     case DownloadStatus.Pending:
       return (
@@ -26,7 +28,7 @@ export const WorkspaceDownloadStatus = ({
             <Clock className="text-muted-foreground animate-pulse size-6" />
           </TooltipTrigger>
           <TooltipContent className="flex flex-row items-center gap-2">
-            Waiting to download...
+            {t('Waiting to download...')}
           </TooltipContent>
         </Tooltip>
       );
@@ -50,7 +52,7 @@ export const WorkspaceDownloadStatus = ({
             </div>
           </TooltipTrigger>
           <TooltipContent className="flex flex-row items-center gap-2">
-            Downloading ... {progress}%
+            {t('Downloading ...')} {progress}%
           </TooltipContent>
         </Tooltip>
       );
@@ -63,7 +65,7 @@ export const WorkspaceDownloadStatus = ({
             </div>
           </TooltipTrigger>
           <TooltipContent className="flex flex-row items-center gap-2">
-            Downloaded
+            {t('Downloaded')}
           </TooltipContent>
         </Tooltip>
       );
@@ -76,7 +78,7 @@ export const WorkspaceDownloadStatus = ({
             </div>
           </TooltipTrigger>
           <TooltipContent className="flex flex-row items-center gap-2">
-            Download failed
+            {t('Download failed')}
           </TooltipContent>
         </Tooltip>
       );

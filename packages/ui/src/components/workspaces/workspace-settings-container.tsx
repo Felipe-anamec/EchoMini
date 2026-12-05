@@ -10,9 +10,11 @@ import { WorkspaceForm } from '@colanode/ui/components/workspaces/workspace-form
 import { WorkspaceNotFound } from '@colanode/ui/components/workspaces/workspace-not-found';
 import { WorkspaceSettingsBreadcrumb } from '@colanode/ui/components/workspaces/workspace-settings-breadcrumb';
 import { useWorkspace } from '@colanode/ui/contexts/workspace';
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { useMutation } from '@colanode/ui/hooks/use-mutation';
 
 export const WorkspaceSettingsContainer = () => {
+  const t = useTranslate();
   const workspace = useWorkspace();
   const { mutate, isPending } = useMutation();
 
@@ -61,7 +63,7 @@ export const WorkspaceSettingsContainer = () => {
                   avatar: values.avatar ?? null,
                 },
                 onSuccess() {
-                  toast.success('Workspace updated');
+                  toast.success(t('Workspace updated'));
                 },
                 onError(error) {
                   toast.error(error.message);
@@ -69,7 +71,7 @@ export const WorkspaceSettingsContainer = () => {
               });
             }}
             isSaving={isPending}
-            saveText="Update"
+            saveText={t('Update')}
           />
         </div>
 
@@ -78,7 +80,7 @@ export const WorkspaceSettingsContainer = () => {
         <div className="space-y-6">
           <div>
             <h2 className="text-2xl font-semibold tracking-tight">
-              Danger Zone
+              {t('Danger Zone')}
             </h2>
             <Separator className="mt-3" />
           </div>

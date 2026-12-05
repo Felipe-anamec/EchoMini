@@ -11,6 +11,7 @@ import {
   PopoverTrigger,
 } from '@colanode/ui/components/ui/popover';
 import { Separator } from '@colanode/ui/components/ui/separator';
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { useDatabase } from '@colanode/ui/contexts/database';
 
 interface RecordFieldProps {
@@ -18,6 +19,7 @@ interface RecordFieldProps {
 }
 
 export const RecordField = ({ field }: RecordFieldProps) => {
+  const t = useTranslate();
   const database = useDatabase();
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
 
@@ -41,7 +43,7 @@ export const RecordField = ({ field }: RecordFieldProps) => {
               }}
             >
               <Trash2 className="size-4" />
-              <span>Delete field</span>
+              <span>{t('Delete field')}</span>
             </div>
           )}
         </PopoverContent>

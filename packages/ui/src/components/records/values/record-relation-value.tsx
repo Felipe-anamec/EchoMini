@@ -15,6 +15,7 @@ import {
 import { Separator } from '@colanode/ui/components/ui/separator';
 import { useRecord } from '@colanode/ui/contexts/record';
 import { useWorkspace } from '@colanode/ui/contexts/workspace';
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { useRecordField } from '@colanode/ui/hooks/use-record-field';
 
 interface RecordRelationValueProps {
@@ -23,7 +24,8 @@ interface RecordRelationValueProps {
 }
 
 const RelationBadge = ({ record }: { record: LocalRecordNode }) => {
-  const name = record.name ?? 'Unnamed';
+  const t = useTranslate();
+  const name = record.name ?? t('Unnamed');
   return (
     <div className="flex flex-row items-center gap-1">
       <Avatar id={record.id} name={name} avatar={record.avatar} size="small" />
@@ -36,6 +38,7 @@ export const RecordRelationValue = ({
   field,
   readOnly,
 }: RecordRelationValueProps) => {
+  const t = useTranslate();
   const workspace = useWorkspace();
   const record = useRecord();
   const { value, setValue, clearValue } = useRecordField<StringArrayFieldValue>(
@@ -121,7 +124,7 @@ export const RecordRelationValue = ({
               <Separator className="w-full my-2" />
             </Fragment>
           ) : (
-            <p className="text-sm text-muted-foreground">No relations</p>
+            <p className="text-sm text-muted-foreground">{t('No relations')}</p>
           )}
         </div>
         {record.canEdit && !readOnly && (

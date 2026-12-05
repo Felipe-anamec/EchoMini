@@ -16,6 +16,7 @@ import {
   ScrollBar,
 } from '@colanode/ui/components/ui/scroll-area';
 import { useWorkspace } from '@colanode/ui/contexts/workspace';
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { useQuery } from '@colanode/ui/hooks/use-query';
 
 interface RecordSearchProps {
@@ -29,6 +30,7 @@ export const RecordSearch = ({
   onSelect,
   databaseId,
 }: RecordSearchProps) => {
+  const t = useTranslate();
   const workspace = useWorkspace();
 
   const [query, setQuery] = useState('');
@@ -45,10 +47,10 @@ export const RecordSearch = ({
       <CommandInput
         value={query}
         onValueChange={setQuery}
-        placeholder="Search records..."
+        placeholder={t('Search records...')}
         className="h-9"
       />
-      <CommandEmpty>No record found.</CommandEmpty>
+      <CommandEmpty>{t('No record found.')}</CommandEmpty>
       <ScrollArea className="h-80">
         <ScrollViewport>
           <CommandList className="max-h-none overflow-hidden">

@@ -3,6 +3,7 @@ import { Check, X, Clock } from 'lucide-react';
 import { buildStyles, CircularProgressbar } from 'react-circular-progressbar';
 
 import { UploadStatus } from '@colanode/client/types';
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import {
   Tooltip,
   TooltipContent,
@@ -18,6 +19,7 @@ export const WorkspaceUploadStatus = ({
   status,
   progress,
 }: WorkspaceUploadStatusProps) => {
+  const t = useTranslate();
   switch (status) {
     case UploadStatus.Pending:
       return (
@@ -26,7 +28,7 @@ export const WorkspaceUploadStatus = ({
             <Clock className="text-muted-foreground animate-pulse size-6" />
           </TooltipTrigger>
           <TooltipContent className="flex flex-row items-center gap-2">
-            Pending upload
+            {t('Pending upload')}
           </TooltipContent>
         </Tooltip>
       );
@@ -50,7 +52,7 @@ export const WorkspaceUploadStatus = ({
             </div>
           </TooltipTrigger>
           <TooltipContent className="flex flex-row items-center gap-2">
-            Uploading ... {Math.round(progress)}%
+            {t('Uploading ...')} {Math.round(progress)}%
           </TooltipContent>
         </Tooltip>
       );
@@ -63,7 +65,7 @@ export const WorkspaceUploadStatus = ({
             </div>
           </TooltipTrigger>
           <TooltipContent className="flex flex-row items-center gap-2">
-            Uploaded
+            {t('Uploaded')}
           </TooltipContent>
         </Tooltip>
       );
@@ -76,7 +78,7 @@ export const WorkspaceUploadStatus = ({
             </div>
           </TooltipTrigger>
           <TooltipContent className="flex flex-row items-center gap-2">
-            Upload failed
+            {t('Upload failed')}
           </TooltipContent>
         </Tooltip>
       );

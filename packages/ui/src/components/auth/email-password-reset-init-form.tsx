@@ -1,3 +1,4 @@
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { useForm } from '@tanstack/react-form';
 import { Mail } from 'lucide-react';
 import { z } from 'zod/v4';
@@ -24,6 +25,7 @@ export const PasswordResetInitForm = ({
   isPending,
   onSubmit,
 }: PasswordResetInitFormProps) => {
+  const t = useTranslate();
   const form = useForm({
     defaultValues: {
       email: '',
@@ -51,7 +53,7 @@ export const PasswordResetInitForm = ({
             field.state.meta.isTouched && !field.state.meta.isValid;
           return (
             <Field data-invalid={isInvalid}>
-              <FieldLabel htmlFor={field.name}>Email</FieldLabel>
+              <FieldLabel htmlFor={field.name}>{t("Email")}</FieldLabel>
               <Input
                 id={field.name}
                 name={field.name}
@@ -77,7 +79,7 @@ export const PasswordResetInitForm = ({
         ) : (
           <Mail className="mr-1 size-4" />
         )}
-        Reset password
+        {t("Reset password")}
       </Button>
     </form>
   );

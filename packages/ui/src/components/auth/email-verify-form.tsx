@@ -1,3 +1,4 @@
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { useForm } from '@tanstack/react-form';
 import { Mail } from 'lucide-react';
 import { z } from 'zod/v4';
@@ -27,6 +28,7 @@ export const EmailVerifyForm = ({
   isPending,
   onSubmit,
 }: EmailVerifyFormProps) => {
+  const t = useTranslate();
   const form = useForm({
     defaultValues: {
       otp: '',
@@ -56,7 +58,7 @@ export const EmailVerifyForm = ({
             field.state.meta.isTouched && !field.state.meta.isValid;
           return (
             <Field data-invalid={isInvalid}>
-              <FieldLabel htmlFor={field.name}>Code</FieldLabel>
+              <FieldLabel htmlFor={field.name}>{t("Code")}</FieldLabel>
               <Input
                 id={field.name}
                 name={field.name}
@@ -69,7 +71,7 @@ export const EmailVerifyForm = ({
               {isInvalid && <FieldError errors={field.state.meta.errors} />}
               <div className="flex flex-col items-center gap-1">
                 <p className="text-sm text-muted-foreground w-full text-center">
-                  We sent a verification code to your email.
+                  {t("We sent a verification code to your email.")}
                 </p>
                 <p className="text-xs text-muted-foreground w-full text-center">
                   {formattedTime}

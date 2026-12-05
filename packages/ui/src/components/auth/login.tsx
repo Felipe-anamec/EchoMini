@@ -1,3 +1,4 @@
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { useNavigate } from '@tanstack/react-router';
 import { useState } from 'react';
 import { toast } from 'sonner';
@@ -21,6 +22,7 @@ type LoginState =
     };
 
 export const Login = () => {
+  const t = useTranslate();
   const navigate = useNavigate();
   const auth = useAuth();
 
@@ -140,13 +142,13 @@ export const Login = () => {
       <div className="flex flex-col gap-2 text-center">
         <h1 className="text-2xl font-semibold tracking-tight">
           {state.type === 'login'
-            ? 'Login to your account'
-            : 'Verify your email'}
+            ? t("Login to your account")
+            : t("Verify your email")}
         </h1>
         <p className="text-sm text-muted-foreground">
           {state.type === 'login'
-            ? 'Enter your email and password to login to your account'
-            : 'Enter the code sent to your email'}
+            ? t("Enter your email and password to login to your account")
+            : t("Enter the code sent to your email")}
         </p>
       </div>
       <div className="flex flex-col gap-6">
@@ -169,7 +171,7 @@ export const Login = () => {
               }}
               type="button"
             >
-              No account yet? Register
+              {t("No account yet? Register")}
             </Button>
           </>
         )}
@@ -188,7 +190,7 @@ export const Login = () => {
               }}
               type="button"
             >
-              Back to login
+              {t("Back to login")}
             </Button>
           </>
         )}

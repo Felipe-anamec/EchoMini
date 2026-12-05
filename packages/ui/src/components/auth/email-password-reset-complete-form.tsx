@@ -1,3 +1,4 @@
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { useForm } from '@tanstack/react-form';
 import { Lock } from 'lucide-react';
 import { z } from 'zod/v4';
@@ -42,6 +43,7 @@ export const PasswordResetCompleteForm = ({
   isPending,
   onSubmit,
 }: PasswordResetCompleteFormProps) => {
+  const t = useTranslate();
   const form = useForm({
     defaultValues: {
       otp: '',
@@ -73,7 +75,7 @@ export const PasswordResetCompleteForm = ({
             field.state.meta.isTouched && !field.state.meta.isValid;
           return (
             <Field data-invalid={isInvalid}>
-              <FieldLabel htmlFor={field.name}>New Password</FieldLabel>
+              <FieldLabel htmlFor={field.name}>{t("New Password")}</FieldLabel>
               <Input
                 id={field.name}
                 name={field.name}
@@ -97,7 +99,7 @@ export const PasswordResetCompleteForm = ({
             field.state.meta.isTouched && !field.state.meta.isValid;
           return (
             <Field data-invalid={isInvalid}>
-              <FieldLabel htmlFor={field.name}>Confirm New Password</FieldLabel>
+              <FieldLabel htmlFor={field.name}>{t("Confirm New Password")}</FieldLabel>
               <Input
                 id={field.name}
                 name={field.name}
@@ -121,7 +123,7 @@ export const PasswordResetCompleteForm = ({
             field.state.meta.isTouched && !field.state.meta.isValid;
           return (
             <Field data-invalid={isInvalid}>
-              <FieldLabel htmlFor={field.name}>Code</FieldLabel>
+              <FieldLabel htmlFor={field.name}>{t("Code")}</FieldLabel>
               <Input
                 id={field.name}
                 name={field.name}
@@ -150,7 +152,7 @@ export const PasswordResetCompleteForm = ({
         ) : (
           <Lock className="mr-1 size-4" />
         )}
-        Reset password
+        {t("Reset password")}
       </Button>
     </form>
   );

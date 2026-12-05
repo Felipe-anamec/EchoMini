@@ -1,3 +1,4 @@
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { useNavigate } from '@tanstack/react-router';
 import { CheckCircle } from 'lucide-react';
 import { useState } from 'react';
@@ -24,6 +25,7 @@ type ResetState =
     };
 
 export const Reset = () => {
+  const t = useTranslate();
   const navigate = useNavigate();
   const auth = useAuth();
 
@@ -93,17 +95,17 @@ export const Reset = () => {
       <div className="grid gap-2 text-center">
         <h1 className="text-2xl font-semibold tracking-tight">
           {state.type === 'init'
-            ? 'Reset your password'
+            ? t("Reset your password")
             : state.type === 'complete'
-              ? 'Reset your password'
-              : 'Password reset successful'}
+              ? t("Reset your password")
+              : t("Password reset successful")}
         </h1>
         <p className="text-sm text-muted-foreground">
           {state.type === 'init'
-            ? 'Enter your email to receive a password reset code'
+            ? t("Enter your email to receive a password reset code")
             : state.type === 'complete'
-              ? 'Enter the code sent to your email and your new password'
-              : 'Your password has been reset. You can now login with your new password.'}
+              ? t("Enter the code sent to your email and your new password")
+              : t("Your password has been reset. You can now login with your new password.")}
         </p>
       </div>
       <div className="flex flex-col gap-4">
@@ -121,7 +123,7 @@ export const Reset = () => {
               }}
               type="button"
             >
-              Back to login
+              {t("Back to login")}
             </Button>
           </>
         )}
@@ -140,7 +142,7 @@ export const Reset = () => {
               }}
               type="button"
             >
-              Back to email input
+              {t("Back to email input")}
             </Button>
           </>
         )}
@@ -149,11 +151,10 @@ export const Reset = () => {
             <div className="flex flex-col items-center justify-center border border-border rounded-md p-4 gap-3 text-center">
               <CheckCircle className="size-7 text-green-600" />
               <p className="text-sm text-muted-foreground">
-                Your password has been reset. You can now login with your new
-                password.
+                {t("Your password has been reset. You can now login with your new password.")}
               </p>
               <p className="text-sm font-semibold text-muted-foreground">
-                You have been logged out of all devices.
+                {t("You have been logged out of all devices.")}
               </p>
             </div>
             <Button
@@ -164,7 +165,7 @@ export const Reset = () => {
               }}
               type="button"
             >
-              Back to login
+              {t("Back to login")}
             </Button>
           </>
         )}

@@ -1,3 +1,4 @@
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { useForm } from '@tanstack/react-form';
 import { Mail } from 'lucide-react';
 import { z } from 'zod/v4';
@@ -37,6 +38,7 @@ interface RegisterFormProps {
 }
 
 export const RegisterForm = ({ isPending, onSubmit }: RegisterFormProps) => {
+  const t = useTranslate();
   const form = useForm({
     defaultValues: {
       name: '',
@@ -67,7 +69,7 @@ export const RegisterForm = ({ isPending, onSubmit }: RegisterFormProps) => {
             field.state.meta.isTouched && !field.state.meta.isValid;
           return (
             <Field data-invalid={isInvalid}>
-              <FieldLabel htmlFor={field.name}>Name</FieldLabel>
+              <FieldLabel htmlFor={field.name}>{t("Name")}</FieldLabel>
               <Input
                 id={field.name}
                 name={field.name}
@@ -75,7 +77,7 @@ export const RegisterForm = ({ isPending, onSubmit }: RegisterFormProps) => {
                 onBlur={field.handleBlur}
                 onChange={(e) => field.handleChange(e.target.value)}
                 aria-invalid={isInvalid}
-                placeholder="John Doe"
+                placeholder={t("John Doe")}
                 autoComplete="name"
               />
               {isInvalid && <FieldError errors={field.state.meta.errors} />}
@@ -90,7 +92,7 @@ export const RegisterForm = ({ isPending, onSubmit }: RegisterFormProps) => {
             field.state.meta.isTouched && !field.state.meta.isValid;
           return (
             <Field data-invalid={isInvalid}>
-              <FieldLabel htmlFor={field.name}>Email</FieldLabel>
+              <FieldLabel htmlFor={field.name}>{t("Email")}</FieldLabel>
               <Input
                 id={field.name}
                 name={field.name}
@@ -113,7 +115,7 @@ export const RegisterForm = ({ isPending, onSubmit }: RegisterFormProps) => {
             field.state.meta.isTouched && !field.state.meta.isValid;
           return (
             <Field data-invalid={isInvalid}>
-              <FieldLabel htmlFor={field.name}>Password</FieldLabel>
+              <FieldLabel htmlFor={field.name}>{t("Password")}</FieldLabel>
               <Input
                 id={field.name}
                 name={field.name}
@@ -137,7 +139,7 @@ export const RegisterForm = ({ isPending, onSubmit }: RegisterFormProps) => {
             field.state.meta.isTouched && !field.state.meta.isValid;
           return (
             <Field data-invalid={isInvalid}>
-              <FieldLabel htmlFor={field.name}>Confirm Password</FieldLabel>
+              <FieldLabel htmlFor={field.name}>{t("Confirm Password")}</FieldLabel>
               <Input
                 id={field.name}
                 name={field.name}
@@ -165,7 +167,7 @@ export const RegisterForm = ({ isPending, onSubmit }: RegisterFormProps) => {
         ) : (
           <Mail className="mr-1 size-4" />
         )}
-        Register
+        {t("Register")}
       </Button>
     </form>
   );

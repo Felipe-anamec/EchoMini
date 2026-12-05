@@ -1,3 +1,4 @@
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { useForm } from '@tanstack/react-form';
 import { useNavigate } from '@tanstack/react-router';
 import { Mail } from 'lucide-react';
@@ -23,6 +24,7 @@ interface LoginFormProps {
 }
 
 export const LoginForm = ({ isPending, onSubmit }: LoginFormProps) => {
+  const t = useTranslate();
   const navigate = useNavigate();
   const form = useForm({
     defaultValues: {
@@ -52,7 +54,7 @@ export const LoginForm = ({ isPending, onSubmit }: LoginFormProps) => {
             field.state.meta.isTouched && !field.state.meta.isValid;
           return (
             <Field data-invalid={isInvalid}>
-              <FieldLabel htmlFor={field.name}>Email</FieldLabel>
+              <FieldLabel htmlFor={field.name}>{t("Email")}</FieldLabel>
               <Input
                 id={field.name}
                 name={field.name}
@@ -76,14 +78,14 @@ export const LoginForm = ({ isPending, onSubmit }: LoginFormProps) => {
           return (
             <Field data-invalid={isInvalid}>
               <div className="flex flex-row gap-2 items-center">
-                <FieldLabel htmlFor={field.name}>Password</FieldLabel>
+                <FieldLabel htmlFor={field.name}>{t("Password")}</FieldLabel>
                 <p
                   className="text-xs text-muted-foreground cursor-pointer hover:underline w-full text-right"
                   onClick={() => {
                     navigate({ to: '/auth/reset' });
                   }}
                 >
-                  Forgot password?
+                  {t("Forgot password?")}
                 </p>
               </div>
               <Input
@@ -113,7 +115,7 @@ export const LoginForm = ({ isPending, onSubmit }: LoginFormProps) => {
         ) : (
           <Mail className="mr-1 size-4" />
         )}
-        Login
+        {t("Login")}
       </Button>
     </form>
   );

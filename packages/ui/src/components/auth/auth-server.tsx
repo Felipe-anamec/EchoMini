@@ -1,3 +1,4 @@
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { useLiveQuery } from '@tanstack/react-db';
 import { PlusIcon } from 'lucide-react';
 import { useState } from 'react';
@@ -12,6 +13,7 @@ interface AuthServerProps {
 }
 
 export const AuthServer = ({ onSelect }: AuthServerProps) => {
+  const t = useTranslate();
   const [openCreate, setOpenCreate] = useState(false);
 
   const serversQuery = useLiveQuery(
@@ -45,7 +47,7 @@ export const AuthServer = ({ onSelect }: AuthServerProps) => {
           </div>
           <div className="flex-1 min-w-0">
             <p className="text-sm font-normal text-foreground">
-              Add a new server
+              {t("Add a new server")}
             </p>
           </div>
         </button>

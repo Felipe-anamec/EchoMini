@@ -1,3 +1,4 @@
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { useNavigate } from '@tanstack/react-router';
 import { useState } from 'react';
 import { toast } from 'sonner';
@@ -21,6 +22,7 @@ type RegisterState =
     };
 
 export const Register = () => {
+  const t = useTranslate();
   const navigate = useNavigate();
   const auth = useAuth();
 
@@ -143,13 +145,13 @@ export const Register = () => {
       <div className="flex flex-col gap-2 text-center">
         <h1 className="text-2xl font-semibold tracking-tight">
           {state.type === 'register'
-            ? 'Create an account'
-            : 'Verify your email'}
+            ? t("Create an account")
+            : t("Verify your email")}
         </h1>
         <p className="text-sm text-muted-foreground">
           {state.type === 'register'
-            ? 'Sign up to get started with Colanode'
-            : 'Enter the code sent to your email'}
+            ? t("Sign up to get started with Colanode")
+            : t("Enter the code sent to your email")}
         </p>
       </div>
       <div className="flex flex-col gap-4">
@@ -172,7 +174,7 @@ export const Register = () => {
               }}
               type="button"
             >
-              Already have an account? Login
+              {t("Already have an account? Login")}
             </Button>
           </>
         )}
@@ -191,7 +193,7 @@ export const Register = () => {
               }}
               type="button"
             >
-              Back to register
+              {t("Back to register")}
             </Button>
           </>
         )}

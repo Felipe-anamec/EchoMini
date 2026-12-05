@@ -1,3 +1,4 @@
+import { translate } from '@colanode/ui/contexts/translate';
 import { Placeholder, PlaceholderOptions } from '@tiptap/extensions';
 
 interface PlaceholderProps extends PlaceholderOptions {
@@ -7,8 +8,9 @@ interface PlaceholderProps extends PlaceholderOptions {
 export const PlaceholderExtension =
   Placeholder.extend<PlaceholderProps>().configure({
     placeholder: ({ node, editor }) => {
+      const language = typeof document === 'undefined' ? 'en' : document.documentElement.lang;
       if (node.type.name === 'heading') {
-        return `Heading ${node.attrs.level}`;
+        return translate(language, `Heading ${node.attrs.level}`);
       }
 
       if (node.type.name === 'paragraph') {
@@ -17,7 +19,7 @@ export const PlaceholderExtension =
         );
         if (extension) {
           const { message } = extension.options as PlaceholderProps;
-          return message;
+          return translate(language, message);
         }
       }
 

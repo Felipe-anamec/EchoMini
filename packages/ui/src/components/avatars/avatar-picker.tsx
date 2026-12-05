@@ -1,6 +1,7 @@
 import { AvatarUpload } from '@colanode/ui/components/avatars/avatar-upload';
 import { EmojiPicker } from '@colanode/ui/components/emojis/emoji-picker';
 import { IconPicker } from '@colanode/ui/components/icons/icon-picker';
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import {
   Tabs,
   TabsContent,
@@ -13,12 +14,13 @@ interface AvatarPickerProps {
 }
 
 export const AvatarPicker = ({ onPick }: AvatarPickerProps) => {
+  const t = useTranslate();
   return (
     <Tabs defaultValue="emojis" className="p-1">
       <TabsList className="grid w-full grid-cols-3">
         <TabsTrigger value="emojis">Emojis</TabsTrigger>
-        <TabsTrigger value="icons">Icons</TabsTrigger>
-        <TabsTrigger value="custom">Custom</TabsTrigger>
+        <TabsTrigger value="icons">{t('Icons')}</TabsTrigger>
+        <TabsTrigger value="custom">{t('Custom')}</TabsTrigger>
       </TabsList>
       <TabsContent value="emojis">
         <EmojiPicker

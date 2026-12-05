@@ -8,6 +8,7 @@ import {
   PopoverTrigger,
 } from '@colanode/ui/components/ui/popover';
 import { editorColors } from '@colanode/ui/lib/editor';
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { cn } from '@colanode/ui/lib/utils';
 
 export const ColorButton = ({
@@ -19,6 +20,7 @@ export const ColorButton = ({
   isOpen: boolean;
   setIsOpen: (isOpen: boolean) => void;
 }) => {
+  const t = useTranslate();
   const state = useEditorState({
     editor,
     selector: ({ editor }) => {
@@ -67,7 +69,7 @@ export const ColorButton = ({
               <div className="relative inline-flex size-6 items-center justify-center overflow-hidden rounded bg-muted shadow">
                 <span className={cn('font-medium', color.textClass)}>A</span>
               </div>
-              <span>{color.name}</span>
+              <span>{t(color.name)}</span>
             </button>
           ))}
         </div>

@@ -2,9 +2,11 @@ import { useMutation } from '@tanstack/react-query';
 import { CircleFadingArrowUp } from 'lucide-react';
 import { toast } from 'sonner';
 
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { Button } from '@colanode/ui/components/ui/button';
 
 export const AppReset = () => {
+  const t = useTranslate();
   const mutation = useMutation({
     mutationFn: () => {
       return window.colanode.reset();
@@ -18,14 +20,13 @@ export const AppReset = () => {
     <div className="flex h-screen w-full items-center justify-center p-6">
       <div className="flex flex-col items-center gap-8 text-center w-lg">
         <CircleFadingArrowUp className="h-10 w-10 text-foreground" />
-        <h2 className="text-4xl text-foreground">Colanode updated</h2>
+        <h2 className="text-4xl text-foreground">{t('Colanode updated')}</h2>
         <div className="space-y-2">
           <p className="text-sm text-muted-foreground">
-            Colanode has been upgraded to a new version and needs to reset local
-            app data to ensure compatibility.
+            {t('Colanode has been upgraded to a new version and needs to reset local app data to ensure compatibility.')}
           </p>
           <p className="text-sm text-muted-foreground">
-            You will need to log in again to continue using Colanode.
+            {t('You will need to log in again to continue using Colanode.')}
           </p>
         </div>
         <Button
@@ -39,7 +40,7 @@ export const AppReset = () => {
             mutation.mutate();
           }}
         >
-          Continue
+          {t('Continue')}
         </Button>
       </div>
     </div>

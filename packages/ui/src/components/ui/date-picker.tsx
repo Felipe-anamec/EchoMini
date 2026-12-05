@@ -1,3 +1,4 @@
+import { useTranslationLanguage } from '@colanode/ui/contexts/translate';
 import { useState } from 'react';
 
 import { Calendar } from '@colanode/ui/components/ui/calendar';
@@ -43,6 +44,7 @@ export const DatePicker = ({
   placeholder,
   readonly,
 }: DatePickerProps) => {
+  const language = useTranslationLanguage();
   const [open, setOpen] = useState(false);
   const dateObj = value ? fromUTCDate(value) : undefined;
   const placeHolderText = placeholder ?? '';
@@ -52,7 +54,7 @@ export const DatePicker = ({
       <div
         className={cn(!dateObj && 'text-sm text-muted-foreground', className)}
       >
-        {dateObj ? dateObj.toLocaleDateString() : ''}
+        {dateObj ? dateObj.toLocaleDateString(language === 'es-419' ? 'es-419' : undefined) : ''}
       </div>
     );
   }
@@ -63,7 +65,7 @@ export const DatePicker = ({
         <div
           className={cn(!dateObj && 'text-sm text-muted-foreground', className)}
         >
-          {dateObj ? dateObj.toLocaleDateString() : placeHolderText}
+          {dateObj ? dateObj.toLocaleDateString(language === 'es-419' ? 'es-419' : undefined) : placeHolderText}
         </div>
       </PopoverTrigger>
       <PopoverContent className="w-auto p-0" align="start">

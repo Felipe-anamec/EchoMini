@@ -12,6 +12,7 @@ import {
   TooltipTrigger,
 } from '@colanode/ui/components/ui/tooltip';
 import { WorkspaceDownloadStatus } from '@colanode/ui/components/workspaces/downloads/workspace-download-status';
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { useWorkspace } from '@colanode/ui/contexts/workspace';
 
 interface WorkspaceDownloadFileProps {
@@ -21,6 +22,7 @@ interface WorkspaceDownloadFileProps {
 export const WorkspaceDownloadFile = ({
   download,
 }: WorkspaceDownloadFileProps) => {
+  const t = useTranslate();
   const workspace = useWorkspace();
   const navigate = useNavigate({ from: '/workspace/$userId' });
 
@@ -79,7 +81,7 @@ export const WorkspaceDownloadFile = ({
               <span className="truncate">{download.path}</span>
             </p>
           </TooltipTrigger>
-          <TooltipContent>Show in folder</TooltipContent>
+          <TooltipContent>{t('Show in folder')}</TooltipContent>
         </Tooltip>
         {download.errorMessage && (
           <p className="text-xs text-red-500">{download.errorMessage}</p>

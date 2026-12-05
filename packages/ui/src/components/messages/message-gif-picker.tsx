@@ -1,6 +1,7 @@
 import { ImagePlay } from 'lucide-react';
 import { useState } from 'react';
 
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import {
   Popover,
   PopoverContent,
@@ -8,6 +9,7 @@ import {
 } from '@colanode/ui/components/ui/popover';
 
 export const MessageGifPicker = () => {
+  const t = useTranslate();
   const [open, setOpen] = useState(false);
 
   return (
@@ -21,7 +23,7 @@ export const MessageGifPicker = () => {
         className="mr-6 h-128 w-128 overflow-hidden p-2"
         side="bottom"
       >
-        <p>coming soon.</p>
+        <p>{t('coming soon.')}</p>
       </PopoverContent>
     </Popover>
   );

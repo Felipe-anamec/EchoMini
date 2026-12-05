@@ -5,6 +5,7 @@ import { EmojiBrowser } from '@colanode/ui/components/emojis/emoji-browser';
 import { EmojiSearch } from '@colanode/ui/components/emojis/emoji-search';
 import { EmojiSkinToneSelector } from '@colanode/ui/components/emojis/emoji-skin-tone-selector';
 import { Input } from '@colanode/ui/components/ui/input';
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { EmojiPickerContext } from '@colanode/ui/contexts/emoji-picker';
 
 interface EmojiPickerProps {
@@ -12,6 +13,7 @@ interface EmojiPickerProps {
 }
 
 export const EmojiPicker = ({ onPick }: EmojiPickerProps) => {
+  const t = useTranslate();
   const [query, setQuery] = useState('');
   const [skinTone, setSkinTone] = useState(0);
 
@@ -20,7 +22,7 @@ export const EmojiPicker = ({ onPick }: EmojiPickerProps) => {
       <div className="flex flex-row items-center gap-1">
         <Input
           type="text"
-          placeholder="Search emojis..."
+          placeholder={t('Search emojis...')}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />

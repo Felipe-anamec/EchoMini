@@ -25,12 +25,14 @@ import {
 } from '@colanode/ui/components/ui/scroll-area';
 import { defaultClasses } from '@colanode/ui/editor/classes';
 import { languages } from '@colanode/ui/lib/lowlight';
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { cn } from '@colanode/ui/lib/utils';
 
 export const CodeBlockNodeView = ({
   node,
   updateAttributes,
 }: NodeViewProps) => {
+  const t = useTranslate();
   const language = node.attrs?.language ?? 'plaintext';
   const languageItem = languages.find((item) => item.code === language);
   const code = node.textContent ?? '';
@@ -52,8 +54,8 @@ export const CodeBlockNodeView = ({
           </PopoverTrigger>
           <PopoverContent className="p-2 overflow-hidden">
             <Command className="min-h-min">
-              <CommandInput placeholder="Search language..." />
-              <CommandEmpty>No languages found.</CommandEmpty>
+              <CommandInput placeholder={t('Search language...')} />
+              <CommandEmpty>{t('No languages found.')}</CommandEmpty>
               <ScrollArea className="h-80">
                 <ScrollViewport>
                   <CommandList className="max-h-none overflow-hidden">
@@ -97,7 +99,7 @@ export const CodeBlockNodeView = ({
           }}
         >
           <Clipboard className="size-4" />
-          <p>{copied ? 'Copied' : 'Copy code'}</p>
+          <p>{copied ? t('Copied') : t('Copy code')}</p>
         </div>
       </div>
       <code>

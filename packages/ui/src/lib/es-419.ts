@@ -404,7 +404,21 @@ export const es419: Readonly<Record<string, string>> = {
   "Last sync": "Última sincronización",
   "Added": "Agregado",
   "Colanode updated": "Colanode actualizado",
-  "Colanode has been upgraded to a new version and needs to reset local app data to ensure compatibility.": "Colanode se actualizó a una nueva versión y debe restablecer los datos locales para garantizar la compatibilidad."
+  "Colanode has been upgraded to a new version and needs to reset local app data to ensure compatibility.": "Colanode se actualizó a una nueva versión y debe restablecer los datos locales para garantizar la compatibilidad.",
+  "Color": "Color",
+  "Highlight": "Resaltado",
+  "Search language...": "Buscar lenguaje...",
+  "No languages found.": "No se encontraron lenguajes.",
+  "Copied": "Copiado",
+  "Copy code": "Copiar código",
+  "coming soon.": "Próximamente.",
+  "Emojis": "Emojis",
+  "Icons": "Iconos",
+  "Custom": "Personalizado",
+  "Search emojis...": "Buscar emojis...",
+  "Write a message": "Escribe un mensaje",
+  "Write something or '/' for commands": "Escribe algo o usa '/' para ver los comandos",
+  "You will need to log in again to continue using Colanode.": "Deberás iniciar sesión nuevamente para continuar usando Colanode."
 };
 
 export const es419MutationErrors: Readonly<Record<string, string>> = {

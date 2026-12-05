@@ -17,6 +17,7 @@ import {
 import { useDatabase } from '@colanode/ui/contexts/database';
 import { useDatabaseView } from '@colanode/ui/contexts/database-view';
 import { useViewFilter } from '@colanode/ui/hooks/use-view-filter';
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { nameFieldFilterOperators } from '@colanode/ui/lib/databases';
 
 interface ViewNameFieldFilterProps {
@@ -28,6 +29,7 @@ const isOperatorWithoutValue = (operator: string) => {
 };
 
 export const ViewNameFieldFilter = ({ filter }: ViewNameFieldFilterProps) => {
+  const t = useTranslate();
   const database = useDatabase();
   const view = useDatabaseView();
   const { updateFilter, removeFilter } = useViewFilter({
@@ -66,19 +68,19 @@ export const ViewNameFieldFilter = ({ filter }: ViewNameFieldFilterProps) => {
           size="sm"
           className="text-muted-foregroundc border-dashed text-xs"
         >
-          {database.nameField?.name ?? 'Name'}
+          {database.nameField?.name ?? t('Name')}
         </Button>
       </PopoverTrigger>
       <PopoverContent className="flex w-96 flex-col gap-2 p-2">
         <div className="flex flex-row items-center gap-3 text-sm">
           <div className="flex flex-row items-center gap-0.5 p-1">
             <Type className="size-4" />
-            <p>{database.nameField?.name ?? 'Name'}</p>
+            <p>{database.nameField?.name ?? t('Name')}</p>
           </div>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <div className="flex grow flex-row items-center gap-1 rounded-md p-1 font-semibold cursor-pointer hover:bg-accent">
-                <p>{operator.label}</p>
+                <p>{t(operator.label)}</p>
                 <ChevronDown className="size-4 text-muted-foreground" />
               </div>
             </DropdownMenuTrigger>
@@ -98,7 +100,7 @@ export const ViewNameFieldFilter = ({ filter }: ViewNameFieldFilterProps) => {
                     });
                   }}
                 >
-                  {operator.label}
+                  {t(operator.label)}
                 </DropdownMenuItem>
               ))}
             </DropdownMenuContent>

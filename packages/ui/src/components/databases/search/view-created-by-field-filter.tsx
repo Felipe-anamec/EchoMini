@@ -25,6 +25,7 @@ import { UserSearch } from '@colanode/ui/components/users/user-search';
 import { useDatabaseView } from '@colanode/ui/contexts/database-view';
 import { useWorkspace } from '@colanode/ui/contexts/workspace';
 import { useViewFilter } from '@colanode/ui/hooks/use-view-filter';
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { createdByFieldFilterOperators } from '@colanode/ui/lib/databases';
 
 interface CollaboratorBadgeProps {
@@ -55,6 +56,7 @@ export const ViewCreatedByFieldFilter = ({
   field,
   filter,
 }: ViewCreatedByFieldFilterProps) => {
+  const t = useTranslate();
   const workspace = useWorkspace();
   const view = useDatabaseView();
   const { updateFilter, removeFilter } = useViewFilter({
@@ -115,7 +117,7 @@ export const ViewCreatedByFieldFilter = ({
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <div className="flex grow flex-row items-center gap-1 rounded-md p-1 font-semibold cursor-pointer hover:bg-accent">
-                <p>{operator.label}</p>
+                <p>{t(operator.label)}</p>
                 <ChevronDown className="size-4 text-muted-foreground" />
               </div>
             </DropdownMenuTrigger>
@@ -135,7 +137,7 @@ export const ViewCreatedByFieldFilter = ({
                     });
                   }}
                 >
-                  {operator.label}
+                  {t(operator.label)}
                 </DropdownMenuItem>
               ))}
             </DropdownMenuContent>
@@ -158,7 +160,7 @@ export const ViewCreatedByFieldFilter = ({
                 ))}
                 {collaborators.length === 0 && (
                   <p className="text-xs text-muted-foreground">
-                    No collaborators selected
+                    {t("No collaborators selected")}
                   </p>
                 )}
                 {collaborators.length > 1 && (

@@ -20,6 +20,7 @@ import {
 } from '@colanode/ui/components/ui/popover';
 import { useDatabaseView } from '@colanode/ui/contexts/database-view';
 import { useViewFilter } from '@colanode/ui/hooks/use-view-filter';
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { urlFieldFilterOperators } from '@colanode/ui/lib/databases';
 
 interface ViewUrlFieldFilterProps {
@@ -31,6 +32,7 @@ export const ViewUrlFieldFilter = ({
   field,
   filter,
 }: ViewUrlFieldFilterProps) => {
+  const t = useTranslate();
   const view = useDatabaseView();
   const { updateFilter, removeFilter } = useViewFilter({
     viewId: view.id,
@@ -81,7 +83,7 @@ export const ViewUrlFieldFilter = ({
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <div className="flex grow flex-row items-center gap-1 rounded-md p-1 font-semibold cursor-pointer hover:bg-accent">
-                <p>{operator.label}</p>
+                <p>{t(operator.label)}</p>
                 <ChevronDown className="size-4 text-muted-foreground" />
               </div>
             </DropdownMenuTrigger>
@@ -103,7 +105,7 @@ export const ViewUrlFieldFilter = ({
                     });
                   }}
                 >
-                  {operator.label}
+                  {t(operator.label)}
                 </DropdownMenuItem>
               ))}
             </DropdownMenuContent>

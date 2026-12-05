@@ -19,6 +19,7 @@ import {
 } from '@colanode/ui/components/ui/popover';
 import { useDatabaseView } from '@colanode/ui/contexts/database-view';
 import { useViewFilter } from '@colanode/ui/hooks/use-view-filter';
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { booleanFieldFilterOperators } from '@colanode/ui/lib/databases';
 
 interface ViewBooleanFieldFilterProps {
@@ -30,6 +31,7 @@ export const ViewBooleanFieldFilter = ({
   field,
   filter,
 }: ViewBooleanFieldFilterProps) => {
+  const t = useTranslate();
   const view = useDatabaseView();
   const { updateFilter, removeFilter } = useViewFilter({
     viewId: view.id,
@@ -75,7 +77,7 @@ export const ViewBooleanFieldFilter = ({
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <div className="flex grow flex-row items-center gap-1 rounded-md p-1 font-semibold cursor-pointer hover:bg-accent">
-                <p>{operator.label}</p>
+                <p>{t(operator.label)}</p>
                 <ChevronDown className="size-4 text-muted-foreground" />
               </div>
             </DropdownMenuTrigger>
@@ -90,7 +92,7 @@ export const ViewBooleanFieldFilter = ({
                     });
                   }}
                 >
-                  {operator.label}
+                  {t(operator.label)}
                 </DropdownMenuItem>
               ))}
             </DropdownMenuContent>

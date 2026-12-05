@@ -17,6 +17,7 @@ import {
   PopoverTrigger,
 } from '@colanode/ui/components/ui/popover';
 import { useDatabase } from '@colanode/ui/contexts/database';
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { useDatabaseView } from '@colanode/ui/contexts/database-view';
 
 interface ViewFilterAddPopoverProps {
@@ -26,6 +27,7 @@ interface ViewFilterAddPopoverProps {
 export const ViewFilterAddPopover = ({
   children,
 }: ViewFilterAddPopoverProps) => {
+  const t = useTranslate();
   const database = useDatabase();
   const view = useDatabaseView();
 
@@ -50,7 +52,7 @@ export const ViewFilterAddPopover = ({
       <PopoverTrigger asChild>{children}</PopoverTrigger>
       <PopoverContent className="w-96 p-1">
         <Command className="min-h-min">
-          <CommandInput placeholder="Search fields..." className="h-9" />
+          <CommandInput placeholder={t("Search fields...")} className="h-9" />
           <CommandEmpty>No field found.</CommandEmpty>
           <CommandList>
             <CommandGroup className="h-min">
@@ -64,7 +66,7 @@ export const ViewFilterAddPopover = ({
                 >
                   <div className="flex w-full flex-row items-center gap-2">
                     <Type className="size-4" />
-                    <p>{database.nameField?.name ?? 'Name'}</p>
+                    <p>{database.nameField?.name ?? t('Name')}</p>
                   </div>
                 </CommandItem>
               )}

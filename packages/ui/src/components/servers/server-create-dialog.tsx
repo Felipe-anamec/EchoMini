@@ -13,6 +13,7 @@ import {
 import { Input } from '@colanode/ui/components/ui/input';
 import { Label } from '@colanode/ui/components/ui/label';
 import { Spinner } from '@colanode/ui/components/ui/spinner';
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { useMutation } from '@colanode/ui/hooks/use-mutation';
 
 interface ServerCreateDialogProps {
@@ -20,6 +21,7 @@ interface ServerCreateDialogProps {
 }
 
 export const ServerCreateDialog = ({ onCancel }: ServerCreateDialogProps) => {
+  const t = useTranslate();
   const [open, setOpen] = useState(true);
   const { mutate, isPending } = useMutation();
   const [url, setUrl] = useState('');
@@ -34,11 +36,11 @@ export const ServerCreateDialog = ({ onCancel }: ServerCreateDialogProps) => {
     >
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Add a server</DialogTitle>
-          <DialogDescription>Add a custom server to login to</DialogDescription>
+          <DialogTitle>{t('Add a server')}</DialogTitle>
+          <DialogDescription>{t('Add a custom server to login to')}</DialogDescription>
         </DialogHeader>
         <div className="grow space-y-2 py-2 pb-4">
-          <Label>Server URL</Label>
+          <Label>{t('Server URL')}</Label>
           <Input
             placeholder="https://us.colanode.com/config"
             value={url}
@@ -47,7 +49,7 @@ export const ServerCreateDialog = ({ onCancel }: ServerCreateDialogProps) => {
         </div>
         <DialogFooter>
           <Button type="button" variant="outline" onClick={() => onCancel()}>
-            Cancel
+            {t('Cancel')}
           </Button>
           <Button
             type="button"
@@ -68,7 +70,7 @@ export const ServerCreateDialog = ({ onCancel }: ServerCreateDialogProps) => {
             }}
           >
             {isPending && <Spinner className="mr-1" />}
-            Create
+            {t('Create')}
           </Button>
         </DialogFooter>
       </DialogContent>

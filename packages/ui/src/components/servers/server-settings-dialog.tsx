@@ -18,6 +18,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from '@colanode/ui/components/ui/tooltip';
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { cn } from '@colanode/ui/lib/utils';
 
 interface ServerSettingsDialogProps {
@@ -33,6 +34,7 @@ export const ServerSettingsDialog = ({
   server,
   onDelete,
 }: ServerSettingsDialogProps) => {
+  const t = useTranslate();
   const [, setTick] = useState(0);
 
   useEffect(() => {
@@ -70,10 +72,10 @@ export const ServerSettingsDialog = ({
 
         <div className="space-y-6">
           <div className="border rounded-lg p-4">
-            <h3 className="text-sm font-semibold mb-3">Server Status</h3>
+            <h3 className="text-sm font-semibold mb-3">{t('Server Status')}</h3>
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-sm text-muted-foreground">Status</span>
+                <span className="text-sm text-muted-foreground">{t('Status')}</span>
                 <Tooltip delayDuration={200}>
                   <TooltipTrigger asChild>
                     <Badge
@@ -85,18 +87,18 @@ export const ServerSettingsDialog = ({
                           : 'bg-destructive'
                       )}
                     >
-                      {server.state?.isAvailable ? 'Available' : 'Unavailable'}
+                      {server.state?.isAvailable ? t('Available') : t('Unavailable')}
                     </Badge>
                   </TooltipTrigger>
                   <TooltipContent side="top">
                     {isAvailable
-                      ? 'Server is available to use in this device'
-                      : 'Server is unavailable to use. This means the server is not reachable, is outdated or is not allowed to be used from this app.'}
+                      ? t('Server is available to use in this device')
+                      : t('Server is unavailable to use. This means the server is not reachable, is outdated or is not allowed to be used from this app.')}
                   </TooltipContent>
                 </Tooltip>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-sm text-muted-foreground">Version</span>
+                <span className="text-sm text-muted-foreground">{t('Version')}</span>
                 <div className="flex items-center gap-2">
                   <span className="text-sm">{server.version}</span>
                   {isOutdated && (
@@ -106,12 +108,11 @@ export const ServerSettingsDialog = ({
                           variant="destructive"
                           className="text-xs cursor-pointer select-none"
                         >
-                          Outdated
+                          {t('Outdated')}
                         </Badge>
                       </TooltipTrigger>
                       <TooltipContent side="top">
-                        Server is outdated. Please update the server to the
-                        latest version.
+                        {t('Server is outdated. Please update the server to the latest version.')}
                       </TooltipContent>
                     </Tooltip>
                   )}
@@ -122,11 +123,11 @@ export const ServerSettingsDialog = ({
                 <span className="text-sm">{server.attributes.sha}</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-sm text-muted-foreground">Last ping</span>
+                <span className="text-sm text-muted-foreground">{t('Last ping')}</span>
                 <span className="text-sm">
                   {server.state?.lastCheckedAt
                     ? timeAgo(server.state?.lastCheckedAt)
-                    : 'Never'}
+                    : t('Never')}
                 </span>
               </div>
               {server.state?.lastCheckedSuccessfullyAt &&
@@ -135,7 +136,7 @@ export const ServerSettingsDialog = ({
                   server.state.lastCheckedAt.getTime() && (
                   <div className="flex items-center justify-between">
                     <span className="text-sm text-muted-foreground">
-                      Last successful ping
+                      {t('Last successful ping')}
                     </span>
                     <span className="text-sm">
                       {timeAgo(server.state.lastCheckedSuccessfullyAt)}
@@ -146,19 +147,19 @@ export const ServerSettingsDialog = ({
           </div>
 
           <div className="border rounded-lg p-4">
-            <h3 className="text-sm font-semibold mb-3">Server Details</h3>
+            <h3 className="text-sm font-semibold mb-3">{t('Server Details')}</h3>
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-sm text-muted-foreground">Domain</span>
+                <span className="text-sm text-muted-foreground">{t('Domain')}</span>
                 <span className="text-sm font-mono">{server.domain}</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-sm text-muted-foreground">Created</span>
+                <span className="text-sm text-muted-foreground">{t('Created')}</span>
                 <span className="text-sm">{formatDate(server.createdAt)}</span>
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-sm text-muted-foreground">
-                  Config URL
+                  {t('Config URL')}
                 </span>
                 <a
                   href={server.configUrl}
@@ -177,7 +178,7 @@ export const ServerSettingsDialog = ({
           <div className="border rounded-lg p-4">
             <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
               <h3 className="text-sm font-semibold">
-                Delete server from this device
+                {t('Delete server from this device')}
               </h3>
               <div className="w-full md:w-auto md:shrink-0">
                 <Button
@@ -188,7 +189,7 @@ export const ServerSettingsDialog = ({
                   }}
                 >
                   <TrashIcon className="size-4 mr-1" />
-                  Delete
+                  {t('Delete')}
                 </Button>
               </div>
             </div>

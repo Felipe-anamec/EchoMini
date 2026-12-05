@@ -1,6 +1,7 @@
 import { useNavigate } from '@tanstack/react-router';
 import { BadgeAlert } from 'lucide-react';
 
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { Button } from '@colanode/ui/components/ui/button';
 
 interface ServerNotFoundProps {
@@ -8,13 +9,14 @@ interface ServerNotFoundProps {
 }
 
 export const ServerNotFound = ({ domain }: ServerNotFoundProps) => {
+  const t = useTranslate();
   const navigate = useNavigate();
 
   return (
     <div className="flex flex-col items-center justify-center h-full p-6 text-center">
       <BadgeAlert className="size-12 mb-4 text-muted-foreground" />
       <h1 className="text-2xl font-semibold tracking-tight mb-2">
-        Server not found
+        {t('Server not found')}
       </h1>
       <p className="text-sm text-muted-foreground mb-6 max-w-md">
         The server {domain} does not exist. It may have been deleted from your
@@ -28,7 +30,7 @@ export const ServerNotFound = ({ domain }: ServerNotFoundProps) => {
           });
         }}
       >
-        Go back home
+        {t('Go back home')}
       </Button>
     </div>
   );

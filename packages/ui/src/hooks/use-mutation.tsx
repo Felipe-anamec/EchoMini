@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react';
 
+import { translateMutationError, useTranslationLanguage } from '@colanode/ui/contexts/translate';
 import {
   MutationError,
   MutationErrorCode,
@@ -15,6 +16,7 @@ interface MutationOptions<T extends MutationInput> {
 }
 
 export const useMutation = () => {
+  const language = useTranslationLanguage();
   const [isPending, setIsPending] = useState(false);
 
   const mutate = useCallback(
@@ -30,18 +32,18 @@ export const useMutation = () => {
         throw new MutationError(result.error.code, result.error.message);
       } catch (error) {
         if (error instanceof MutationError) {
-          options.onError?.(error);
+          options.onError?.(new MutationError(error.code, translateMutationError(language, error.code, error.message)));
         } else {
           options.onError?.({
             code: MutationErrorCode.Unknown,
-            message: 'Something went wrong trying to execute the mutation.',
+            message: translateMutationError(language, MutationErrorCode.Unknown, 'Something went wrong trying to execute the mutation.'),
           });
         }
       } finally {
         setIsPending(false);
       }
     },
-    []
+    [language]
   );
 
   return {

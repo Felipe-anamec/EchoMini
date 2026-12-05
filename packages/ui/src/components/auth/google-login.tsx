@@ -4,6 +4,7 @@ import { Button } from '@colanode/ui/components/ui/button';
 import { GoogleIcon } from '@colanode/ui/components/ui/icons';
 import { Spinner } from '@colanode/ui/components/ui/spinner';
 import { useApp } from '@colanode/ui/contexts/app';
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { useAuth } from '@colanode/ui/contexts/auth';
 
 interface GoogleLoginProps {
@@ -17,6 +18,7 @@ const GoogleLoginButton = ({
   onLogin,
   isPending,
 }: GoogleLoginProps) => {
+  const t = useTranslate();
   const login = useGoogleLogin({
     onSuccess: async (response) => {
       onLogin(response.code);
@@ -37,7 +39,7 @@ const GoogleLoginButton = ({
       ) : (
         <GoogleIcon className="mr-1 size-4" />
       )}
-      {context === 'login' ? 'Login' : 'Register'} with Google
+      {context === 'login' ? t('Login with Google') : t('Register with Google')}
     </Button>
   );
 };

@@ -10,6 +10,7 @@ import {
 } from '@colanode/ui/components/ui/dropdown-menu';
 import { Spinner } from '@colanode/ui/components/ui/spinner';
 import { useWorkspace } from '@colanode/ui/contexts/workspace';
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { useMutation } from '@colanode/ui/hooks/use-mutation';
 
 interface WorkspaceRoleItem {
@@ -63,13 +64,14 @@ export const WorkspaceUserRoleDropdown = ({
   value,
   canEdit,
 }: WorkspaceUserRoleDropdownProps) => {
+  const t = useTranslate();
   const workspace = useWorkspace();
   const { mutate, isPending } = useMutation();
   const currentRole = roles.find((role) => role.value === value);
 
   if (!canEdit) {
     return (
-      <p className="p-1 text-sm text-muted-foreground">{currentRole?.name}</p>
+      <p className="p-1 text-sm text-muted-foreground">{currentRole ? t(currentRole.name) : undefined}</p>
     );
   }
 
@@ -77,7 +79,7 @@ export const WorkspaceUserRoleDropdown = ({
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <p className="flex cursor-pointer flex-row items-center p-1 text-sm text-muted-foreground hover:bg-accent">
-          {currentRole?.name}
+          {currentRole ? t(currentRole.name) : undefined}
           {isPending ? (
             <Spinner className="ml-2 size-4 text-muted-foreground" />
           ) : (
@@ -117,10 +119,10 @@ export const WorkspaceUserRoleDropdown = ({
               <div className="flex w-full flex-row items-center justify-between">
                 <div className="flex flex-1 w-full flex-col">
                   <p className="mb-1 text-sm font-medium leading-none">
-                    {role.name}
+                    {t(role.name)}
                   </p>
                   <p className="text-sm text-muted-foreground">
-                    {role.description}
+                    {t(role.description)}
                   </p>
                 </div>
                 {value === role.value && <Check className="size-4" />}

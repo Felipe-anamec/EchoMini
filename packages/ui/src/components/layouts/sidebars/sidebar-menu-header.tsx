@@ -15,9 +15,11 @@ import {
 } from '@colanode/ui/components/ui/dropdown-menu';
 import { UnreadBadge } from '@colanode/ui/components/ui/unread-badge';
 import { useRadar } from '@colanode/ui/contexts/radar';
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { useWorkspace } from '@colanode/ui/contexts/workspace';
 
 export const SidebarMenuHeader = () => {
+  const t = useTranslate();
   const workspace = useWorkspace();
   const radar = useRadar();
   const navigate = useNavigate();
@@ -77,7 +79,7 @@ export const SidebarMenuHeader = () => {
         side="right"
         sideOffset={4}
       >
-        <DropdownMenuLabel className="mb-1">Workspaces</DropdownMenuLabel>
+        <DropdownMenuLabel className="mb-1">{t('Workspaces')}</DropdownMenuLabel>
         {workspaces.map((workspaceItem) => {
           const workspaceUnreadState = radar.getWorkspaceState(
             workspaceItem.userId
@@ -127,7 +129,7 @@ export const SidebarMenuHeader = () => {
           }}
         >
           <Plus className="size-4" />
-          <p className="font-medium">Create workspace</p>
+          <p className="font-medium">{t('Create workspace')}</p>
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

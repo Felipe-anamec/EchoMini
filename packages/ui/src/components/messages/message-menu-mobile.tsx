@@ -16,6 +16,7 @@ import { useMessage } from '@colanode/ui/contexts/message';
 import { useWorkspace } from '@colanode/ui/contexts/workspace';
 import { defaultEmojis } from '@colanode/ui/lib/assets';
 import { buildNodeReactionKey } from '@colanode/ui/lib/nodes';
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { cn } from '@colanode/ui/lib/utils';
 
 interface MessageMenuMobileProps {
@@ -50,6 +51,7 @@ export const MessageMenuMobile = ({
   isOpen,
   onOpenChange,
 }: MessageMenuMobileProps) => {
+  const t = useTranslate();
   const workspace = useWorkspace();
   const conversation = useConversation();
   const message = useMessage();
@@ -88,8 +90,8 @@ export const MessageMenuMobile = ({
   return (
     <Sheet open={isOpen} onOpenChange={onOpenChange}>
       <VisuallyHidden>
-        <SheetTitle>Message Actions</SheetTitle>
-        <SheetDescription>Actions for the selected message</SheetDescription>
+        <SheetTitle>{t('Message Actions')}</SheetTitle>
+        <SheetDescription>{t('Actions for the selected message')}</SheetDescription>
       </VisuallyHidden>
       <SheetContent
         side="bottom"
@@ -99,7 +101,7 @@ export const MessageMenuMobile = ({
         <div className="p-6 space-y-2">
           <div className="mb-6">
             <p className="text-sm font-medium text-muted-foreground mb-3">
-              Quick Reactions
+              {t('Quick Reactions')}
             </p>
             <div className="flex gap-2">
               <div className="flex items-center justify-center w-12 h-12 rounded-xl border hover:bg-accent transition-colors">
@@ -133,14 +135,14 @@ export const MessageMenuMobile = ({
             {canReplyInThread && (
               <MenuAction onClick={handleReply}>
                 <MessagesSquare className="size-5 text-muted-foreground" />
-                <span>Reply in thread</span>
+                <span>{t('Reply in thread')}</span>
               </MenuAction>
             )}
 
             {conversation.canCreateMessage && (
               <MenuAction onClick={handleReply}>
                 <Reply className="size-5 text-muted-foreground" />
-                <span>Reply</span>
+                <span>{t('Reply')}</span>
               </MenuAction>
             )}
 
@@ -152,7 +154,7 @@ export const MessageMenuMobile = ({
                 className="text-destructive hover:bg-destructive/10"
               >
                 <Trash2 className="size-5" />
-                <span>Delete message</span>
+                <span>{t('Delete message')}</span>
               </MenuAction>
             )}
           </div>

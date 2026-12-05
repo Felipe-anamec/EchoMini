@@ -10,6 +10,7 @@ import {
   AlertDialogTitle,
 } from '@colanode/ui/components/ui/alert-dialog';
 import { Button } from '@colanode/ui/components/ui/button';
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { useWorkspace } from '@colanode/ui/contexts/workspace';
 
 interface NodeDeleteDialogProps {
@@ -27,6 +28,7 @@ export const NodeDeleteDialog = ({
   open,
   onOpenChange,
 }: NodeDeleteDialogProps) => {
+  const t = useTranslate();
   const workspace = useWorkspace();
   const router = useRouter();
 
@@ -70,13 +72,13 @@ export const NodeDeleteDialog = ({
     <AlertDialog open={open} onOpenChange={onOpenChange}>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>{title}</AlertDialogTitle>
-          <AlertDialogDescription>{description}</AlertDialogDescription>
+          <AlertDialogTitle>{t(title)}</AlertDialogTitle>
+          <AlertDialogDescription>{t(description)}</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>{t('Cancel')}</AlertDialogCancel>
           <Button variant="destructive" onClick={handleDelete}>
-            Delete
+            {t('Delete')}
           </Button>
         </AlertDialogFooter>
       </AlertDialogContent>

@@ -2,6 +2,7 @@ import { eq, useLiveQuery } from '@tanstack/react-db';
 import { CircleX } from 'lucide-react';
 
 import { LocalMessageNode } from '@colanode/client/types';
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { useWorkspace } from '@colanode/ui/contexts/workspace';
 
 interface MessageReplyBannerProps {
@@ -13,6 +14,7 @@ export const MessageReplyBanner = ({
   message,
   onCancel,
 }: MessageReplyBannerProps) => {
+  const t = useTranslate();
   const workspace = useWorkspace();
   const userQuery = useLiveQuery(
     (q) =>
@@ -35,7 +37,7 @@ export const MessageReplyBanner = ({
   return (
     <div className="flex flex-row items-center justify-between rounded-t-lg border-b-2 bg-muted p-2 text-foreground">
       <p className="text-sm">
-        Replying to <span className="font-semibold">{user.name}</span>
+        {t('Replying to')} <span className="font-semibold">{user.name}</span>
       </p>
       <button className="cursor-pointer" onClick={onCancel}>
         <CircleX className="size-4" />

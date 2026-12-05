@@ -26,6 +26,7 @@ import { Spinner } from '@colanode/ui/components/ui/spinner';
 import { useConversation } from '@colanode/ui/contexts/conversation';
 import { useWorkspace } from '@colanode/ui/contexts/workspace';
 import { useMutation } from '@colanode/ui/hooks/use-mutation';
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { openFileDialog } from '@colanode/ui/lib/files';
 
 export interface MessageCreateRefProps {
@@ -33,6 +34,7 @@ export interface MessageCreateRefProps {
 }
 
 export const MessageCreate = forwardRef<MessageCreateRefProps>((_, ref) => {
+  const t = useTranslate();
   const workspace = useWorkspace();
   const conversation = useConversation();
 
@@ -137,13 +139,13 @@ export const MessageCreate = forwardRef<MessageCreateRefProps>((_, ref) => {
               <DropdownMenuItem disabled={true}>
                 <div className="flex flex-row items-center gap-2 text-sm">
                   <Search className="size-4" />
-                  <span>Browse</span>
+                  <span>{t('Browse')}</span>
                 </div>
               </DropdownMenuItem>
               <DropdownMenuItem onClick={handleUploadClick}>
                 <div className="flex cursor-pointer flex-row items-center gap-2 text-sm">
                   <Upload className="size-4" />
-                  <span>Upload</span>
+                  <span>{t('Upload')}</span>
                 </div>
               </DropdownMenuItem>
             </DropdownMenuContent>
@@ -164,8 +166,7 @@ export const MessageCreate = forwardRef<MessageCreateRefProps>((_, ref) => {
             />
           ) : (
             <p className="m-0 px-0 py-1 text-muted-foreground">
-              You don&apos;t have permission to create messages in this
-              conversation
+              {t('You don&apos;t have permission to create messages in this conversation')}
             </p>
           )}
         </div>

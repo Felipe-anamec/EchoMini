@@ -1,13 +1,15 @@
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { useState, useEffect } from 'react';
 
-const formatTime = (seconds: number): string => {
-  if (seconds <= 0) return 'This code has expired';
+const formatTime = (seconds: number, t: (text: string) => string): string => {
+  if (seconds <= 0) return t('This code has expired');
   const minutes = Math.floor(seconds / 60);
   const remainingSecs = seconds % 60;
-  return `This code expires in ${minutes}:${remainingSecs.toString().padStart(2, '0')}`;
+  return `${t('This code expires in')} ${minutes}:${remainingSecs.toString().padStart(2, '0')}`;
 };
 
 export const useCountdown = (dateArg: string): [number, string] => {
+  const t = useTranslate();
   const date = new Date(dateArg);
   const [remainingSeconds, setRemainingSeconds] = useState<number>(0);
 
@@ -31,5 +33,5 @@ export const useCountdown = (dateArg: string): [number, string] => {
     return () => clearInterval(interval);
   }, [date]);
 
-  return [remainingSeconds, formatTime(remainingSeconds)];
+  return [remainingSeconds, formatTime(remainingSeconds, t)];
 };

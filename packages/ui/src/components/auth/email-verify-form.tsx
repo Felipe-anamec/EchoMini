@@ -92,7 +92,7 @@ export const EmailVerifyForm = ({
         ) : (
           <Mail className="mr-1 size-4" />
         )}
-        Confirm
+        {t('Confirm')}
       </Button>
     </form>
   );

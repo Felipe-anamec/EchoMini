@@ -6,6 +6,7 @@ import { Avatar } from '@colanode/ui/components/avatars/avatar';
 import { AvatarPopover } from '@colanode/ui/components/avatars/avatar-popover';
 import { Button } from '@colanode/ui/components/ui/button';
 import { Field, FieldError } from '@colanode/ui/components/ui/field';
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { Input } from '@colanode/ui/components/ui/input';
 
 const formSchema = z.object({
@@ -32,6 +33,7 @@ export const DatabaseForm = ({
   onSubmit,
   readOnly = false,
 }: DatabaseFormProps) => {
+  const t = useTranslate();
   const nameInputRef = useRef<HTMLInputElement>(null);
 
   const form = useForm({
@@ -99,7 +101,7 @@ export const DatabaseForm = ({
                   onChange={(e) => field.handleChange(e.target.value)}
                   aria-invalid={isInvalid}
                   readOnly={readOnly}
-                  placeholder="Name"
+                  placeholder={t('Name')}
                 />
                 {isInvalid && <FieldError errors={field.state.meta.errors} />}
               </Field>
@@ -109,7 +111,7 @@ export const DatabaseForm = ({
       </div>
       <div className="flex justify-end gap-2">
         <Button type="button" variant="outline" onClick={onCancel}>
-          Cancel
+          {t('Cancel')}
         </Button>
         <Button type="submit" disabled={readOnly}>
           {submitText}

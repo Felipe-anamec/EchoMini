@@ -8,6 +8,7 @@ import { Button } from '@colanode/ui/components/ui/button';
 import { Spinner } from '@colanode/ui/components/ui/spinner';
 import { useApp } from '@colanode/ui/contexts/app';
 import { useWorkspace } from '@colanode/ui/contexts/workspace';
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { useMutation } from '@colanode/ui/hooks/use-mutation';
 
 interface FileSaveButtonProps {
@@ -15,6 +16,7 @@ interface FileSaveButtonProps {
 }
 
 export const FileSaveButton = ({ file }: FileSaveButtonProps) => {
+  const t = useTranslate();
   const app = useApp();
   const workspace = useWorkspace();
   const mutation = useMutation();
@@ -43,7 +45,7 @@ export const FileSaveButton = ({ file }: FileSaveButtonProps) => {
         });
       },
       onError: () => {
-        toast.error('Failed to save file');
+        toast.error(t('Failed to save file'));
       },
     });
   };
@@ -78,7 +80,7 @@ export const FileSaveButton = ({ file }: FileSaveButtonProps) => {
       });
 
       if (!request) {
-        toast.error('Failed to save file');
+        toast.error(t('Failed to save file'));
         return;
       }
 
@@ -88,7 +90,7 @@ export const FileSaveButton = ({ file }: FileSaveButtonProps) => {
       });
 
       if (!response.ok) {
-        toast.error('Failed to save file');
+        toast.error(t('Failed to save file'));
         return;
       }
 
@@ -107,7 +109,7 @@ export const FileSaveButton = ({ file }: FileSaveButtonProps) => {
         URL.revokeObjectURL(downloadBlobUrl);
       }
     } catch {
-      toast.error('Failed to save file');
+      toast.error(t('Failed to save file'));
     } finally {
       setIsSaving(false);
     }
@@ -132,7 +134,7 @@ export const FileSaveButton = ({ file }: FileSaveButtonProps) => {
       ) : (
         <Download className="size-4" />
       )}
-      Save
+      {t('Save')}
     </Button>
   );
 };

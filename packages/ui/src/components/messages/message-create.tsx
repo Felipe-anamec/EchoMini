@@ -166,7 +166,7 @@ export const MessageCreate = forwardRef<MessageCreateRefProps>((_, ref) => {
             />
           ) : (
             <p className="m-0 px-0 py-1 text-muted-foreground">
-              {t('You don&apos;t have permission to create messages in this conversation')}
+              {t('You don\'t have permission to create messages in this conversation')}
             </p>
           )}
         </div>

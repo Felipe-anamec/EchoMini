@@ -10,6 +10,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@colanode/ui/components/ui/dropdown-menu';
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { useWorkspace } from '@colanode/ui/contexts/workspace';
 
 interface FileSettingsProps {
@@ -18,6 +19,7 @@ interface FileSettingsProps {
 }
 
 export const FileSettings = ({ file, role }: FileSettingsProps) => {
+  const t = useTranslate();
   const workspace = useWorkspace();
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const canDelete =
@@ -33,7 +35,7 @@ export const FileSettings = ({ file, role }: FileSettingsProps) => {
         <DropdownMenuContent side="bottom" className="mr-2 w-56">
           <DropdownMenuItem className="flex items-center gap-2" disabled>
             <Copy className="size-4" />
-            Duplicate
+            {t('Duplicate')}
           </DropdownMenuItem>
           <DropdownMenuItem
             className="flex items-center gap-2 cursor-pointer"
@@ -47,15 +49,15 @@ export const FileSettings = ({ file, role }: FileSettingsProps) => {
             disabled={!canDelete}
           >
             <Trash2 className="size-4" />
-            Delete
+            {t('Delete')}
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
       {canDelete && (
         <NodeDeleteDialog
           id={file.id}
-          title="Are you sure you want delete this file?"
-          description="This action cannot be undone. This file will no longer be accessible and all data in the file will be lost."
+          title={t('Are you sure you want delete this file?')}
+          description={t('This action cannot be undone. This file will no longer be accessible and all data in the file will be lost.')}
           open={showDeleteModal}
           onOpenChange={setShowDeleteModal}
         />

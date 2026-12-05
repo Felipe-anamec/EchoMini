@@ -18,6 +18,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@colanode/ui/components/ui/dialog';
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { useWorkspace } from '@colanode/ui/contexts/workspace';
 
 interface DatabaseCreateDialogProps {
@@ -31,6 +32,7 @@ export const DatabaseCreateDialog = ({
   open,
   onOpenChange,
 }: DatabaseCreateDialogProps) => {
+  const t = useTranslate();
   const workspace = useWorkspace();
   const navigate = useNavigate({ from: '/workspace/$userId' });
 
@@ -101,9 +103,9 @@ export const DatabaseCreateDialog = ({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Create database</DialogTitle>
+          <DialogTitle>{t('Create database')}</DialogTitle>
           <DialogDescription>
-            Create a new database to store your data
+            {t('Create a new database to store your data')}
           </DialogDescription>
         </DialogHeader>
         <DatabaseForm
@@ -111,7 +113,7 @@ export const DatabaseCreateDialog = ({
           values={{
             name: '',
           }}
-          submitText="Create"
+          submitText={t('Create')}
           onCancel={() => {
             onOpenChange(false);
           }}

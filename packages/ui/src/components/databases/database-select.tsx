@@ -19,6 +19,7 @@ import {
   PopoverTrigger,
 } from '@colanode/ui/components/ui/popover';
 import { useWorkspace } from '@colanode/ui/contexts/workspace';
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { cn } from '@colanode/ui/lib/utils';
 
 interface DatabaseSelectProps {
@@ -27,6 +28,7 @@ interface DatabaseSelectProps {
 }
 
 export const DatabaseSelect = ({ id, onChange }: DatabaseSelectProps) => {
+  const t = useTranslate();
   const workspace = useWorkspace();
   const [open, setOpen] = useState(false);
 
@@ -69,15 +71,15 @@ export const DatabaseSelect = ({ id, onChange }: DatabaseSelectProps) => {
               </span>
             </Fragment>
           ) : (
-            <span>Select database...</span>
+            <span>{t('Select database...')}</span>
           )}
           <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-96 p-1 overflow-hidden">
         <Command className="min-h-min">
-          <CommandInput placeholder="Search field types..." className="h-9" />
-          <CommandEmpty>No field type found.</CommandEmpty>
+          <CommandInput placeholder={t('Search field types...')} className="h-9" />
+          <CommandEmpty>{t('No field type found.')}</CommandEmpty>
           <CommandList>
             <CommandGroup className="h-min overflow-y-auto">
               {databases.map((database) => (

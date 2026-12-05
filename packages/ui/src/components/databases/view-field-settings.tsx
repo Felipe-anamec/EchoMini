@@ -11,6 +11,7 @@ import {
 import { useDatabase } from '@colanode/ui/contexts/database';
 import { useDatabaseView } from '@colanode/ui/contexts/database-view';
 import { useWorkspace } from '@colanode/ui/contexts/workspace';
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { cn } from '@colanode/ui/lib/utils';
 
 interface MutationInput {
@@ -19,6 +20,7 @@ interface MutationInput {
 }
 
 export const ViewFieldSettings = () => {
+  const t = useTranslate();
   const workspace = useWorkspace();
   const database = useDatabase();
   const view = useDatabaseView();
@@ -57,7 +59,7 @@ export const ViewFieldSettings = () => {
   return (
     <Fragment>
       <div className="flex flex-col gap-2 text-sm">
-        <p className="my-1 font-semibold">Fields</p>
+        <p className="my-1 font-semibold">{t('Fields')}</p>
         {database.fields.map((field) => {
           const isDisplayed =
             view.fields.find((f) => f.field.id === field.id)?.display ?? false;
@@ -101,8 +103,8 @@ export const ViewFieldSettings = () => {
                   </TooltipTrigger>
                   <TooltipContent className="flex flex-row items-center gap-2">
                     {isDisplayed
-                      ? 'Hide field from this view'
-                      : 'Show field in this view'}
+                      ? t('Hide field from this view')
+                      : t('Show field in this view')}
                   </TooltipContent>
                 </Tooltip>
                 {database.canEdit && !database.isLocked && (
@@ -121,7 +123,7 @@ export const ViewFieldSettings = () => {
                       />
                     </TooltipTrigger>
                     <TooltipContent className="flex flex-row items-center gap-2">
-                      Delete field from database
+                      {t('Delete field from database')}
                     </TooltipContent>
                   </Tooltip>
                 )}

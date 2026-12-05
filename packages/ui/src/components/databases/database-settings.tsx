@@ -22,6 +22,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@colanode/ui/components/ui/dropdown-menu';
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { useWorkspace } from '@colanode/ui/contexts/workspace';
 
 interface DatabaseSettingsProps {
@@ -30,6 +31,7 @@ interface DatabaseSettingsProps {
 }
 
 export const DatabaseSettings = ({ database, role }: DatabaseSettingsProps) => {
+  const t = useTranslate();
   const workspace = useWorkspace();
   const [showUpdateDialog, setShowUpdateDialog] = useState(false);
   const [showDeleteDialog, setShowDeleteModal] = useState(false);
@@ -79,7 +81,7 @@ export const DatabaseSettings = ({ database, role }: DatabaseSettingsProps) => {
             disabled={!canEdit}
           >
             <LetterText className="size-4" />
-            Rename
+            {t('Rename')}
           </DropdownMenuItem>
           <DropdownMenuItem
             className="flex items-center gap-2 cursor-pointer"
@@ -93,7 +95,7 @@ export const DatabaseSettings = ({ database, role }: DatabaseSettingsProps) => {
             }}
           >
             <Image className="size-4" />
-            Update icon
+            {t('Update icon')}
           </DropdownMenuItem>
           <DropdownMenuItem
             className="flex items-center gap-2 cursor-pointer"
@@ -105,14 +107,14 @@ export const DatabaseSettings = ({ database, role }: DatabaseSettingsProps) => {
             ) : (
               <Lock className="size-4" />
             )}
-            {isLocked ? 'Unlock database' : 'Lock database'}
+            {isLocked ? t('Unlock database') : t('Lock database')}
           </DropdownMenuItem>
           <DropdownMenuItem
             className="flex items-center gap-2 cursor-pointer"
             disabled
           >
             <Copy className="size-4" />
-            Duplicate
+            {t('Duplicate')}
           </DropdownMenuItem>
           <DropdownMenuItem
             className="flex items-center gap-2"
@@ -126,10 +128,10 @@ export const DatabaseSettings = ({ database, role }: DatabaseSettingsProps) => {
             disabled={!canDelete}
           >
             <Trash2 className="size-4" />
-            Delete
+            {t('Delete')}
           </DropdownMenuItem>
           <DropdownMenuSeparator />
-          <DropdownMenuLabel>Created by</DropdownMenuLabel>
+          <DropdownMenuLabel>{t('Created by')}</DropdownMenuLabel>
           <DropdownMenuItem>
             <NodeCollaboratorAudit
               collaboratorId={database.createdBy}
@@ -139,7 +141,7 @@ export const DatabaseSettings = ({ database, role }: DatabaseSettingsProps) => {
           {database.updatedBy && database.updatedAt && (
             <Fragment>
               <DropdownMenuSeparator />
-              <DropdownMenuLabel>Last updated by</DropdownMenuLabel>
+              <DropdownMenuLabel>{t('Last updated by')}</DropdownMenuLabel>
               <DropdownMenuItem>
                 <NodeCollaboratorAudit
                   collaboratorId={database.updatedBy}
@@ -152,8 +154,8 @@ export const DatabaseSettings = ({ database, role }: DatabaseSettingsProps) => {
       </DropdownMenu>
       <NodeDeleteDialog
         id={database.id}
-        title="Are you sure you want delete this database?"
-        description="This action cannot be undone. This database will no longer be accessible by you or others you've shared it with."
+        title={t('Are you sure you want delete this database?')}
+        description={t('This action cannot be undone. This database will no longer be accessible by you or others you\'ve shared it with.')}
         open={showDeleteDialog}
         onOpenChange={setShowDeleteModal}
       />

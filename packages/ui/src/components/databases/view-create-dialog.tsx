@@ -31,6 +31,7 @@ import { Input } from '@colanode/ui/components/ui/input';
 import { Spinner } from '@colanode/ui/components/ui/spinner';
 import { useDatabase } from '@colanode/ui/contexts/database';
 import { useWorkspace } from '@colanode/ui/contexts/workspace';
+import { useTranslate } from '@colanode/ui/contexts/translate';
 import { cn } from '@colanode/ui/lib/utils';
 
 const formSchema = z.object({
@@ -78,6 +79,7 @@ export const ViewCreateDialog = ({
   open,
   onOpenChange,
 }: ViewCreateDialogProps) => {
+  const t = useTranslate();
   const workspace = useWorkspace();
   const database = useDatabase();
 
@@ -155,9 +157,9 @@ export const ViewCreateDialog = ({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Create view</DialogTitle>
+          <DialogTitle>{t('Create view')}</DialogTitle>
           <DialogDescription>
-            Create a new view to display your database records
+            {t('Create a new view to display your database records')}
           </DialogDescription>
         </DialogHeader>
         <form
@@ -176,7 +178,7 @@ export const ViewCreateDialog = ({
                     field.state.meta.isTouched && !field.state.meta.isValid;
                   return (
                     <Field data-invalid={isInvalid} className="flex-1">
-                      <FieldLabel htmlFor={field.name}>Name *</FieldLabel>
+                      <FieldLabel htmlFor={field.name}>{t('Name *')}</FieldLabel>
                       <Input
                         id={field.name}
                         name={field.name}
@@ -184,7 +186,7 @@ export const ViewCreateDialog = ({
                         onBlur={field.handleBlur}
                         onChange={(e) => field.handleChange(e.target.value)}
                         aria-invalid={isInvalid}
-                        placeholder="Name"
+                        placeholder={t('Name')}
                       />
                       {isInvalid && (
                         <FieldError errors={field.state.meta.errors} />
@@ -213,7 +215,7 @@ export const ViewCreateDialog = ({
                         }}
                       >
                         <viewType.icon />
-                        <p>{viewType.name}</p>
+                        <p>{t(viewType.name)}</p>
                       </div>
                     ))}
                   </div>
@@ -223,11 +225,11 @@ export const ViewCreateDialog = ({
           </div>
           <DialogFooter>
             <Button type="button" variant="outline" onClick={handleCancel}>
-              Cancel
+              {t('Cancel')}
             </Button>
             <Button type="submit" disabled={isPending}>
               {isPending && <Spinner className="mr-1" />}
-              Create
+              {t('Create')}
             </Button>
           </DialogFooter>
         </form>

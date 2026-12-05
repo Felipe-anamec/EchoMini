@@ -1,6 +1,6 @@
 import { z } from 'zod/v4';
 
-import { LocalAiProvider, LocalAiRequest, LocalAiResponse } from '@colanode/core';
+import { LocalAiProvider, LocalAiRequest, LocalAiResponse, LocalAiSource } from '@colanode/core';
 
 const modelListSchema = z.object({
   data: z.array(z.object({ id: z.string().trim().min(1).max(256) })).max(1000),
@@ -57,7 +57,10 @@ const readBoundedJson = async (response: Response): Promise<unknown> => {
   }
 };
 
-export const requestLocalAi = async (input: LocalAiRequest): Promise<LocalAiResponse> => {
+export const requestLocalAi = async (
+  input: LocalAiRequest,
+  context?: { messages: { role: string; content: string }[]; sources: LocalAiSource[] }
+): Promise<LocalAiResponse> => {
   if (process.env.ECHOMINI_AI_LOCAL_ENABLED !== 'true') {
     throw new LocalAiError('Local AI is disabled on this server.');
   }
@@ -77,7 +80,7 @@ export const requestLocalAi = async (input: LocalAiRequest): Promise<LocalAiResp
       signal: AbortSignal.timeout(chat ? 120000 : 10000),
       body: input.action === 'chat' ? JSON.stringify({
         model: input.model,
-        messages: [{ role: 'user', content: input.prompt }],
+        messages: context?.messages ?? [{ role: 'user', content: input.prompt }],
         stream: false,
         max_tokens: 2048,
         temperature: 0.5,
@@ -93,7 +96,7 @@ export const requestLocalAi = async (input: LocalAiRequest): Promise<LocalAiResp
       return { action: 'models', models: [...new Set(result.data.map((m) => m.id))] };
     }
     const result = completionSchema.parse(payload);
-    return { action: 'chat', text: result.choices[0]!.message.content };
+    return { action: 'chat', text: result.choices[0]!.message.content, ...(context ? { sources: context.sources } : {}) };
   } catch (error) {
     if (error instanceof LocalAiError) throw error;
     throw new LocalAiError('Could not connect to the local AI provider or read its response.');

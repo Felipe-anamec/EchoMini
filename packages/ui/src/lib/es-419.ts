@@ -456,7 +456,18 @@ export const es419: Readonly<Record<string, string>> = {
   "Local AI provider rejected the request.": "El proveedor de IA local rechazó la solicitud.",
   "Could not connect to the local AI provider or read its response.": "No se pudo conectar con el proveedor de IA local o leer su respuesta.",
   "Local AI is busy. Try again shortly.": "La IA local está ocupada. Inténtalo nuevamente en unos momentos.",
-  "Local AI request failed.": "La solicitud a la IA local falló."
+  "Local AI request failed.": "La solicitud a la IA local falló.",
+  "Use a model running on your own server. Only your prompt and explicitly selected sources are sent to the provider.": "Usa un modelo ejecutado en tu propio servidor. Solo se envían tu instrucción y las fuentes que selecciones expresamente.",
+  "Workspace sources": "Fuentes del espacio de trabajo",
+  "Select up to five pages or databases. Only synchronized content is used; databases are limited to a sample of 25 records.": "Selecciona hasta cinco páginas o bases de datos. Solo se utiliza contenido sincronizado; cada base de datos se limita a una muestra de 25 registros.",
+  "Search sources": "Buscar fuentes",
+  "Search pages and databases...": "Buscar páginas y bases de datos...",
+  "Selected sources": "Fuentes seleccionadas",
+  "No matching sources.": "No se encontraron fuentes.",
+  "Sources provided to the model": "Fuentes enviadas al modelo",
+  "Sample records": "Registros de la muestra",
+  "Partial content": "Contenido parcial",
+  "One or more selected sources are unavailable or access was removed.": "Una o más fuentes seleccionadas no están disponibles o ya no tienes acceso."
 };
 
 export const es419MutationErrors: Readonly<Record<string, string>> = {
